@@ -193,9 +193,15 @@ Item {
     if (changedFlag) save();
   }
 
-  // Throttle disk writes: state changes every simulation cycle.
+  // Throttled disk writes: state changes every simulation cycle. The old
+  // restart-every-call scheme never fired during continuous movement (each
+  // tick pushed the 2 s deadline away). Now the first dirty call starts the
+  // timer and later calls only set the pending flag, so a write lands at
+  // most ~2 s after the first change even while the pet keeps moving.
+  property bool savePending: false
   function save() {
-    saveTimer.restart()
+    state.savePending = true
+    if (!saveTimer.running) saveTimer.start()
   }
 
   // "Apply to pet" from the Circuit Lab: persist the committed patch list and
@@ -219,6 +225,8 @@ Item {
     id: saveTimer
     interval: 2000
     onTriggered: {
+      if (!state.savePending) return
+      state.savePending = false
       // The name is only persisted once the pet is actually named. Until
       // then (first run, onboarding not finished) pet.json deliberately has
       // no petName, so an anonymous pet cannot silently become "Wormy" and

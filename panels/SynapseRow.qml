@@ -1,7 +1,8 @@
 import QtQuick
 
 // One editable synapse in the Circuit Lab: "FROM → TO" with its real base
-// weight and a slider that overrides it (absolute weight 0..maxWeight).
+// weight and a slider that overrides it (absolute weight -maxWeight..maxWeight,
+// so negative base weights stay editable; "∓" flips the sign).
 // `changed()` fires with the new weight, `remove()` when the patch should go
 // away. Deliberately self-contained (no QtQuick.Controls) like the rest.
 Item {
@@ -81,9 +82,11 @@ Item {
                 WeightSlider {
                     id: slider
                     width: parent.width - 64
-                    value: Math.max(0, Math.min(1, row.weight / row.maxWeight))
+                    // Bipolar mapping so negative weights (e.g. AVL→MVL10 = -5)
+                    // are reachable by drag, not only via "∓".
+                    value: Math.max(0, Math.min(1, (row.weight + row.maxWeight) / (2 * row.maxWeight)))
                     onChangedValue: {
-                        row.weight = v * row.maxWeight
+                        row.weight = Math.round((v * 2 * row.maxWeight - row.maxWeight) * 10) / 10
                         row.changed(row.weight)
                     }
                 }
@@ -105,7 +108,7 @@ Item {
                         anchors.fill: parent
                         onClicked: {
                             row.weight = row.weight === 0 ? -Math.max(1, Math.abs(row.base)) : -row.weight
-                            slider.value = Math.max(0, Math.min(1, row.weight / row.maxWeight))
+                            slider.value = Math.max(0, Math.min(1, (row.weight + row.maxWeight) / (2 * row.maxWeight)))
                             row.changed(row.weight)
                         }
                     }

@@ -1,6 +1,10 @@
 BrainConnector 1.0 BrainConnector.qml
 Pet 1.0 Pet.qml
+PetState 1.0 PetState.qml
 PetVisual 1.0 PetVisual.qml
+World 1.0 World.qml
+ConnectomeMonitor 1.0 ConnectomeMonitor.qml
+ExpertView 1.0 ExpertView.qml
 ExperimentJournal 1.0 ExperimentJournal.qml
 LabSlider 1.0 LabSlider.qml
 LabPanel 1.0 LabPanel.qml

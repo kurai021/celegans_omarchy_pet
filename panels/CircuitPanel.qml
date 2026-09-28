@@ -32,7 +32,12 @@ Item {
     property bool running: false
 
     // --- observed results (accumulated only while `running`) ----------------
-    property int firesObserved: 0
+    // Fixed 2026-09-28: command and inter fires were a single shared counter,
+    // so both readout rows always matched. They are tracked separately now.
+    property int commandFiresObserved: 0
+    property int interFiresObserved: 0
+    // Kept for journal/backward compatibility: total command+inter fires.
+    readonly property int firesObserved: circuit.commandFiresObserved + circuit.interFiresObserved
     property int motorSamples: 0
     property real motorTotal: 0
     property real motorPeak: 0
@@ -272,16 +277,22 @@ Item {
         circuit.applyFeedback = "preset '" + p.label + "' loaded into the session"
     }
 
+    function sourceIsValid(from) {
+        // Any real non-muscle neuron can source a new connection, even one
+        // with no outgoing synapses yet (synapseBase would miss it).
+        if (GraphData.graphNodes().indexOf(from) === -1) return false
+        if (GraphData.graphMuscleList().indexOf(from) !== -1) return false
+        return true
+    }
+
     function addCustomSynapse() {
-        var from = String(circuit.fromField || "").trim()
-        var to = String(circuit.toField || "").trim()
+        var from = String(circuit.fromField || "").trim().toUpperCase()
+        var to = String(circuit.toField || "").trim().toUpperCase()
         if (!from || !to) { circuit.applyFeedback = "need a from and a to cell"; return }
-        if (!circuit.synapseBase[from]) { circuit.applyFeedback = "unknown source cell: " + from; return }
-        var exists = false
-        for (var i = 0; i < editorModel.count; i++) {
-            if (editorModel.get(i).to === to) { exists = true; break }
-        }
-        if (!exists && !circuit.targetIsValid(to)) {
+        // Fixed 2026-09-28: the old check keyed existence on `to` alone, so
+        // any shared target skipped validation. Match the exact pair instead.
+        if (!circuit.sourceIsValid(from)) { circuit.applyFeedback = "unknown source cell: " + from; return }
+        if (!circuit.targetIsValid(to)) {
             circuit.applyFeedback = "unknown postsynaptic cell: " + to
             return
         }
@@ -315,7 +326,8 @@ Item {
         }
         if (circuit.brainController && typeof circuit.brainController.snapshotBrain === "function")
             circuit.brainController.snapshotBrain()
-        circuit.firesObserved = 0
+        circuit.commandFiresObserved = 0
+        circuit.interFiresObserved = 0
         circuit.motorSamples = 0
         circuit.motorTotal = 0
         circuit.motorPeak = 0
@@ -358,11 +370,14 @@ Item {
         if (!circuit.running || !circuit.brainController) return
         var m = circuit.monitor
         if (m && m.fired && m.fired.length) {
-            var i
-            var set = circuit.commandCells.concat(circuit.interCells)
-            for (i = 0; i < set.length; i++) {
-                var idx = GraphData.graphNodes().indexOf(set[i])
-                if (idx !== -1 && m.fired[idx]) circuit.firesObserved++
+            var i, idx
+            for (i = 0; i < circuit.commandCells.length; i++) {
+                idx = GraphData.graphNodes().indexOf(circuit.commandCells[i])
+                if (idx !== -1 && m.fired[idx]) circuit.commandFiresObserved++
+            }
+            for (i = 0; i < circuit.interCells.length; i++) {
+                idx = GraphData.graphNodes().indexOf(circuit.interCells[i])
+                if (idx !== -1 && m.fired[idx]) circuit.interFiresObserved++
             }
         }
         var mag = (Math.abs(circuit.brainController.leftMotor) || 0)
@@ -382,7 +397,8 @@ Item {
         return {
             "stateContext": circuit.pet ? circuit.pet.stateLabel : "",
             "cyclesObserved": circuit.motorSamples,
-            "commandFires": circuit.firesObserved,
+            "commandFires": circuit.commandFiresObserved,
+            "interFires": circuit.interFiresObserved,
             "motorAvg": circuit.motorSamples ? (circuit.motorTotal / circuit.motorSamples).toFixed(2) : "0",
             "motorPeak": circuit.motorPeak.toFixed(2)
         }
@@ -833,8 +849,8 @@ CircuitField {
                             font.pixelSize: 10
                         }
 
-                        CellRow { title: "🕹 command"; count: circuit.firesObserved; cells: circuit.commandCells; src: circuit.monitor }
-                        CellRow { title: "🧭 inter"; count: circuit.firesObserved; cells: circuit.interCells; src: circuit.monitor }
+                        CellRow { title: "🕹 command"; count: circuit.commandFiresObserved; cells: circuit.commandCells; src: circuit.monitor }
+                        CellRow { title: "🧭 inter"; count: circuit.interFiresObserved; cells: circuit.interCells; src: circuit.monitor }
 
                         Text {
                             width: parent.width

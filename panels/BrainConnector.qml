@@ -296,9 +296,17 @@ Item {
     function snapshotBrain() {
         if (!brainInstance) return
         var b = brainInstance
-        var snap = { "post": {}, "next": b.nextState, "prev": b.thisState, "patches": {} }
+        var snap = { "post": {}, "idle": {}, "next": b.nextState, "prev": b.thisState,
+            "patches": {}, "touchCooldown": brainController.touchCooldown,
+            "touchSide": brainController.pendingTouchSide, "touchScale": brainController.pendingTouchScale,
+            "tailCooldown": brainController.tailCooldown, "tailSide": brainController.pendingTailSide,
+            "tailScale": brainController.pendingTailScale,
+            "smell": [brainController.pendingSmellForward, brainController.pendingSmellLeft, brainController.pendingSmellRight],
+            "thermo": [brainController.pendingThermoForward, brainController.pendingThermoLeft, brainController.pendingThermoRight],
+            "chemB": [brainController.pendingChemBForward, brainController.pendingChemBLeft, brainController.pendingChemBRight] }
         for (var name in b.postSynaptic)
             snap.post[name] = [b.postSynaptic[name][0] || 0, b.postSynaptic[name][1] || 0]
+        if (b.idleCycles) for (var id in b.idleCycles) snap.idle[id] = b.idleCycles[id]
         for (var p in brainController.circuitPatches) snap.patches[p] = brainController.circuitPatches[p]
         brainController.labSnapshot = snap
     }
@@ -312,6 +320,24 @@ Item {
         }
         brainInstance.thisState = snap.prev
         brainInstance.nextState = snap.next
+        brainInstance.idleCycles = {}
+        for (var k in snap.idle) brainInstance.idleCycles[k] = snap.idle[k]
+        brainInstance.firedThisCycle = []
+        brainController.touchCooldown = snap.touchCooldown || 0
+        brainController.pendingTouchSide = snap.touchSide || "none"
+        brainController.pendingTouchScale = (snap.touchScale === undefined) ? 1 : snap.touchScale
+        brainController.tailCooldown = snap.tailCooldown || 0
+        brainController.pendingTailSide = snap.tailSide || "none"
+        brainController.pendingTailScale = (snap.tailScale === undefined) ? 1 : snap.tailScale
+        brainController.pendingSmellForward = (snap.smell || [0, 0, 0])[0]
+        brainController.pendingSmellLeft = (snap.smell || [0, 0, 0])[1]
+        brainController.pendingSmellRight = (snap.smell || [0, 0, 0])[2]
+        brainController.pendingThermoForward = (snap.thermo || [0, 0, 0])[0]
+        brainController.pendingThermoLeft = (snap.thermo || [0, 0, 0])[1]
+        brainController.pendingThermoRight = (snap.thermo || [0, 0, 0])[2]
+        brainController.pendingChemBForward = (snap.chemB || [0, 0, 0])[0]
+        brainController.pendingChemBLeft = (snap.chemB || [0, 0, 0])[1]
+        brainController.pendingChemBRight = (snap.chemB || [0, 0, 0])[2]
         brainController.leftMotor = 0
         brainController.rightMotor = 0
         brainController.applyCircuitMap(snap.patches)

@@ -4,13 +4,16 @@ import QtQuick
 // window. brainController, world and state are INJECTED from Panel.qml as
 // properties: ids declared in another .qml document are not visible here.
 //
-// Steering is NOT hardcoded: the heading only changes toward a geometrically
-// computed escape direction (wall reflection or obstacle repulsion) and the
-// turn is rate-limited, so the worm curves smoothly instead of teleporting a
-// random angle. The connectome still gets the real tactile stimulus when we
-// actually touch something, and the smell gradient is fed back into the
-// connectome's chemo neurons --- the turning when food is around is produced
-// by the wiring, not by this file.
+// Steering has two layers (see experiments/ Phase C honesty check):
+//   - the connectome drives locomotion and contributes a small (left-right)
+//     heading signature through the real ADFL/ADFR wiring;
+//   - an auxiliary Braitenberg layer turns the heading toward the food odor
+//     gradient the probes read (gradientGain), because the raw connectome
+//     signal alone is too weak to see.
+// Wall reflection and obstacle repulsion are geometric (no hardcoded spins)
+// and the turn is rate-limited, so the worm curves smoothly. The connectome
+// still gets the real tactile stimulus on every contact, and the smell
+// gradient is fed back into the chemo neurons.
 Item {
     id: petInstance
 
@@ -422,7 +425,22 @@ Item {
                 var vx = centerX - cl.x
                 var vy = centerY - cl.y
                 var d2 = vx * vx + vy * vy
-                if (d2 < bodyR * bodyR && d2 > 0.0001) {
+                // Center exactly inside the rect (d2 == 0) previously fell
+                // through with no repulsion, leaving the worm stuck. Push out
+                // along the smallest penetration axis instead.
+                if (d2 <= 0.0001) {
+                    var dxl = centerX - rect.x
+                    var dxr = rect.x + rect.width - centerX
+                    var dyt = centerY - rect.y
+                    var dyb = rect.y + rect.height - centerY
+                    var m = Math.min(Math.min(dxl, dxr), Math.min(dyt, dyb))
+                    if (m === dxl) { vx = -1; vy = 0 }
+                    else if (m === dxr) { vx = 1; vy = 0 }
+                    else if (m === dyt) { vx = 0; vy = -1 }
+                    else { vx = 0; vy = 1 }
+                    d2 = 1
+                }
+                if (d2 < bodyR * bodyR) {
                     var d = Math.sqrt(d2)
                     // push the body back out to the obstacle surface
                     centerX = cl.x + vx / d * bodyR
@@ -497,7 +515,8 @@ Item {
                 petInstance.brainController.setChemBSense(b0, bl0, br0)
             }
 
-            // --- eat when the nose reaches a pellet ---
+            // --- eat when the body center reaches a pellet (reach includes the
+            // pellet radius in World.eatAt, so the mouth overlaps it) ---
             if (petInstance.world && petInstance.world.eatAt(cx, cy, petInstance.eatReach)) {
                 petInstance.logMindEvent("🍽️", "found and ate food")
                 if (petInstance.petState) petInstance.petState.addMeal()

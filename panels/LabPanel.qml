@@ -38,9 +38,10 @@ Item {
     property bool tailOpen: true
     property real thermoStrength: 0.5
     property real chemBStrength: 0.5
-    // Boost toggle: ×3 on BOTH channels, matching the strongest gains the
-    // harness measured a real taxis response with (doc: experiments/README.md
-    // Phase B). Off by default so the honest sub-threshold behavior stays first.
+    // Boost toggle: ×3 on BOTH channels (thermo 90, chem-B 135), the gains
+    // where the corrected harness saw a taxis effect in one seed
+    // (doc: experiments/README.md Phase B). Off by default; panel gains
+    // already fire the target cells, so this explores the fragile regime.
     property bool boost: false
     readonly property real thermoBaseWeight: 30
     readonly property real chemBBaseWeight: 45
@@ -75,16 +76,24 @@ Item {
     property real thCharge: 0
     property real cbCharge: 0
 
-    // Probe intensity at the pet's forward sensor (synthetic thermo/chemB
-    // fields, same falloff as food smell).  Only meaningful while the pet
-    // exists on screen.
+    // Probe intensity for the synthetic thermo/chemB fields: the max over the
+    // same three probes (forward/left/right) the pet feeds into the
+    // connectome, so the readout matches what the wiring actually receives.
+    // Only meaningful while the pet exists on screen.
     function probeAt(fieldFn) {
         if (!lab.pet || !lab.world || typeof fieldFn !== "function") return 0
         var cx = lab.pet.x + lab.pet.width / 2
         var cy = lab.pet.y + lab.pet.height / 2
         var r = (lab.pet.rotation || 0) * Math.PI / 180
+        var c = Math.cos(r), s = Math.sin(r)
         var fwd = (lab.pet.forwardProbe || 80)
-        return fieldFn(cx + Math.cos(r) * fwd, cy + Math.sin(r) * fwd)
+        var sideF = (lab.pet.sideProbeForward || 60)
+        var spread = (lab.pet.sideProbeSpread || 24)
+        var f = fieldFn(cx + c * fwd, cy + s * fwd)
+        var px = cx + c * sideF, py = cy + s * sideF
+        var l = fieldFn(px - s * spread, py + c * spread)
+        var rr = fieldFn(px + s * spread, py - c * spread)
+        return Math.max(f, Math.max(l, rr))
     }
 
     // Max charge currently sitting on the given cell set (from monitor).

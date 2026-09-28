@@ -4788,8 +4788,12 @@ Brain.prototype.setup = function () {
    * at runtime. The wrappers read this.circuitPatches on every call, so
    * changing the map is immediate and "no patches" is bit-identical to the
    * untouched connectome. */
-  this.circuitPatches = {};
+  /* setup() may run again on the same instance (e.g. a brain reset): the
+   * connectome dict above is rebuilt from scratch, so the patch wrappers must
+   * be reinstalled too. Preserve any live patch map across the rebuild. */
+  if (!this.circuitPatches) this.circuitPatches = {};
   this.synapseBase = {};
+  this.circuitPatchesInstalled = false;
   this.installCircuitPatches();
 }
 

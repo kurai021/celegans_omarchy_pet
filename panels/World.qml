@@ -264,7 +264,9 @@ Item {
     return { "x": cx, "y": cy }
   }
 
-  // Eat a pellet within `reach` of (px, py). Returns true + removes it.
+  // Eat a pellet within `reach` of the body center (px, py). Returns true +
+  // removes it. The array is reassigned (not just spliced) so QML bindings
+  // on foodItems update.
   function eatAt(px, py, reach) {
     var items = world.foodItems
     for (var i = 0; i < items.length; i++) {
@@ -273,7 +275,8 @@ Item {
       var d = Math.sqrt(dx * dx + dy * dy)
       if (d <= reach + items[i].r) {
         var ex = items[i].x, ey = items[i].y
-        world.foodItems.splice(i, 1)
+        var next = items.slice(0, i).concat(items.slice(i + 1))
+        world.foodItems = next
         world.foodEaten(ex, ey)
         canvas.requestPaint()
         return true
