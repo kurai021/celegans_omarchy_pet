@@ -14,7 +14,7 @@
     "allowMultiple": false,
     "defaultSection": "center",
     "schema": [
-      { "key": "petName", "type": "string", "label": "Pet name", "defaultValue": "Wormy" }
+      { "key": "petName", "type": "string", "label": "Pet name" }
     ]
   }
 }

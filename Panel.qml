@@ -24,8 +24,9 @@ Panel {
     if (petState) petState.seedName(String(root.petNameSetting || ""))
   }
 
-  // Best-effort: keep shell.json in sync after a UI rename so the two never
-  // drift apart. pet.json wins either way if they disagree.
+  // Best-effort sync back to shell.json after a UI rename. pluginRegistry is
+  // not injected by the current BarWidget host, so this is currently a no-op
+  // and pet.json simply wins if the two disagree.
   function syncNameToSetting(name) {
     if (root.pluginRegistry && typeof root.pluginRegistry.setBarWidget === "function")
       root.pluginRegistry.setBarWidget(root.moduleName, "petName", String(name), {})
@@ -44,6 +45,8 @@ Panel {
     return Math.floor(h / 24) + "d ago"
   }
 
+  // manifest.json intentionally has no petName default so a fresh install
+  // seeds nothing and the first-run card asks for a name.
   readonly property bool needsOnboarding: root.opened
       && petState && !petState.everNamed && !root.petNameSetting
 
