@@ -1,0 +1,7 @@
+config	seed	trials	success%	medCyclesToFood	meanCyclesAll	meanDistPx	spikesPerCycle	meanLR
+control	777	40	42.5	528	1456	1882	31.598	-2.26
+chemotaxis	777	40	40	987.5	1615	2100	32.159	-2.3
+escape	777	40	57.5	697	1310	1682	31.537	-2.26
+shortcut	777	40	62.5	1150	1406	1821	31.75	-2.28
+calm	777	40	60	914.5	1329	1719	31.509	-2.25
+all	777	40	45	965	1541	2010	32.391	-2.35

@@ -1,6 +1,6 @@
 {
   "seed": 20260914,
-  "date": "2026-09-15T03:00:53.896Z",
+  "date": "2026-09-28T02:43:29.641Z",
   "scenarios": [
     {
       "scenario": "A",
@@ -21,93 +21,93 @@
         },
         {
           "name": "🔥 thermo · src ahead-R",
-          "L": 16212,
-          "R": 17126,
-          "bias": -914,
-          "spikesPerCycle": 30.72,
+          "L": 16694,
+          "R": 17508,
+          "bias": -814,
+          "spikesPerCycle": 31.16,
           "quarters": [
-            26.8,
-            32.01,
-            31.09,
-            32.99
+            26.92,
+            31.51,
+            33.3,
+            32.9
           ]
         },
         {
           "name": "🔥 thermo · src ahead-L",
-          "L": 16212,
-          "R": 17126,
-          "bias": -914,
-          "spikesPerCycle": 30.72,
+          "L": 17131,
+          "R": 17852,
+          "bias": -721,
+          "spikesPerCycle": 31.03,
           "quarters": [
-            26.8,
-            32.01,
-            31.09,
-            32.99
+            27.36,
+            32.68,
+            32.65,
+            31.42
           ]
         },
         {
           "name": "🧪 chem-B · src ahead-R",
-          "L": 16212,
-          "R": 17126,
-          "bias": -914,
-          "spikesPerCycle": 30.72,
+          "L": 15617,
+          "R": 16485,
+          "bias": -868,
+          "spikesPerCycle": 31.39,
           "quarters": [
-            26.8,
-            32.01,
-            31.09,
-            32.99
+            27.95,
+            32.65,
+            32.1,
+            32.85
           ]
         },
         {
           "name": "🧪 chem-B · src ahead-L",
-          "L": 16212,
-          "R": 17126,
-          "bias": -914,
-          "spikesPerCycle": 30.72,
+          "L": 16367,
+          "R": 17279,
+          "bias": -912,
+          "spikesPerCycle": 30.7,
           "quarters": [
-            26.8,
-            32.01,
-            31.09,
-            32.99
+            26.7,
+            32.37,
+            32.1,
+            31.63
           ]
         },
         {
           "name": "🔥 thermo x5 · src ahead-R",
-          "L": 16212,
-          "R": 17126,
-          "bias": -914,
-          "spikesPerCycle": 30.72,
+          "L": 16388,
+          "R": 17205,
+          "bias": -817,
+          "spikesPerCycle": 31.32,
           "quarters": [
-            26.8,
-            32.01,
-            31.09,
-            32.99
+            27.2,
+            32.81,
+            32.75,
+            32.53
           ]
         },
         {
           "name": "🔥 thermo x5 · src ahead-L",
-          "L": 16212,
-          "R": 17126,
-          "bias": -914,
-          "spikesPerCycle": 30.72,
+          "L": 16554,
+          "R": 17461,
+          "bias": -907,
+          "spikesPerCycle": 31.48,
           "quarters": [
-            26.8,
-            32.01,
-            31.09,
-            32.99
+            27.64,
+            32.56,
+            32.64,
+            33.07
           ]
         },
         {
           "name": "🧪 chem-B x5 · src ahead-R",
-          "L": 16212,
-          "R": 17126,
-          "bias": -914,
-          "spikesPerCycle": 30.72,
+          "L": 16457,
+          "R": 17375,
+          "bias": -918,
+          "spikesPerCycle": 32.01,
           "quarters": [
-            26.8,
-            32.01,
-            31.09,
-            32.99
+            26.74,
+            34.16,
+            33.71,
+            33.41
           ]
         }
       ]
@@ -126,51 +126,51 @@
         },
         {
           "config": "🔥 thermo @ panel max (30)",
-          "meanLR": -2.304,
-          "meanDist": 1542,
-          "projToSource": -33,
-          "towardPct": 25,
-          "meanHits": 15.4
+          "meanLR": -2.267,
+          "meanDist": 1543,
+          "projToSource": -61,
+          "towardPct": 31,
+          "meanHits": 14.9
         },
         {
           "config": "🧪 chem-B @ panel max (45)",
-          "meanLR": -2.271,
-          "meanDist": 1547,
-          "projToSource": 68,
-          "towardPct": 56,
-          "meanHits": 17.9
+          "meanLR": -2.285,
+          "meanDist": 1552,
+          "projToSource": 118,
+          "towardPct": 75,
+          "meanHits": 15.3
         },
         {
           "config": "🔥 thermo amplified x3 (90)",
-          "meanLR": -2.27,
-          "meanDist": 1546,
-          "projToSource": 90,
-          "towardPct": 75,
-          "meanHits": 14.3
+          "meanLR": -2.305,
+          "meanDist": 1545,
+          "projToSource": 80,
+          "towardPct": 69,
+          "meanHits": 17.1
         },
         {
           "config": "🧪 chem-B amplified x3 (135)",
-          "meanLR": -2.306,
-          "meanDist": 1539,
-          "projToSource": 92,
-          "towardPct": 69,
-          "meanHits": 17.4
+          "meanLR": -2.273,
+          "meanDist": 1549,
+          "projToSource": 7,
+          "towardPct": 50,
+          "meanHits": 16.8
         },
         {
           "config": "🔥 thermo amplified x5 (150)",
-          "meanLR": -2.275,
-          "meanDist": 1549,
-          "projToSource": -8,
-          "towardPct": 44,
-          "meanHits": 15.4
+          "meanLR": -2.291,
+          "meanDist": 1551,
+          "projToSource": 1,
+          "towardPct": 50,
+          "meanHits": 16.1
         },
         {
           "config": "🧪 chem-B amplified x5 (225)",
-          "meanLR": -2.303,
-          "meanDist": 1542,
-          "projToSource": 60,
-          "towardPct": 69,
-          "meanHits": 19.4
+          "meanLR": -2.317,
+          "meanDist": 1554,
+          "projToSource": -1,
+          "towardPct": 38,
+          "meanHits": 17.9
         }
       ]
     },

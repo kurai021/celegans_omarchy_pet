@@ -1,6 +1,6 @@
 {
   "seed": 20260914,
-  "date": "2026-09-15T03:52:52.613Z",
+  "date": "2026-09-28T02:44:24.509Z",
   "scenarios": [
     {
       "scenario": "A",
@@ -10,7 +10,7 @@
         {
           "config": "control",
           "successRate": 52.5,
-          "medianCyclesToFood": "-",
+          "medianCyclesToFood": 975,
           "meanCyclesAll": 1478,
           "meanDistPx": 1907,
           "spikesPerCycle": 31.635,
@@ -19,7 +19,7 @@
         {
           "config": "chemotaxis",
           "successRate": 50,
-          "medianCyclesToFood": "-",
+          "medianCyclesToFood": 1219.5,
           "meanCyclesAll": 1599,
           "meanDistPx": 2075,
           "spikesPerCycle": 32.184,
@@ -28,7 +28,7 @@
         {
           "config": "escape",
           "successRate": 55,
-          "medianCyclesToFood": "-",
+          "medianCyclesToFood": 933,
           "meanCyclesAll": 1421,
           "meanDistPx": 1834,
           "spikesPerCycle": 31.612,
@@ -37,7 +37,7 @@
         {
           "config": "shortcut",
           "successRate": 47.5,
-          "medianCyclesToFood": "-",
+          "medianCyclesToFood": 1113,
           "meanCyclesAll": 1570,
           "meanDistPx": 2034,
           "spikesPerCycle": 31.995,
@@ -46,7 +46,7 @@
         {
           "config": "calm",
           "successRate": 47.5,
-          "medianCyclesToFood": "-",
+          "medianCyclesToFood": 677,
           "meanCyclesAll": 1409,
           "meanDistPx": 1823,
           "spikesPerCycle": 31.61,
@@ -55,7 +55,7 @@
         {
           "config": "all",
           "successRate": 55,
-          "medianCyclesToFood": "-",
+          "medianCyclesToFood": 855,
           "meanCyclesAll": 1416,
           "meanDistPx": 1843,
           "spikesPerCycle": 32.299,

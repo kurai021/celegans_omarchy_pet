@@ -1,0 +1,115 @@
+{
+  "seed": 777,
+  "date": "2026-09-28T02:45:12.105Z",
+  "scenarios": [
+    {
+      "scenario": "A",
+      "seed": 777,
+      "trials": 40,
+      "runs": [
+        {
+          "config": "control",
+          "successRate": 42.5,
+          "medianCyclesToFood": 528,
+          "meanCyclesAll": 1456,
+          "meanDistPx": 1882,
+          "spikesPerCycle": 31.598,
+          "meanLR": -2.26
+        },
+        {
+          "config": "chemotaxis",
+          "successRate": 40,
+          "medianCyclesToFood": 987.5,
+          "meanCyclesAll": 1615,
+          "meanDistPx": 2100,
+          "spikesPerCycle": 32.159,
+          "meanLR": -2.3
+        },
+        {
+          "config": "escape",
+          "successRate": 57.5,
+          "medianCyclesToFood": 697,
+          "meanCyclesAll": 1310,
+          "meanDistPx": 1682,
+          "spikesPerCycle": 31.537,
+          "meanLR": -2.26
+        },
+        {
+          "config": "shortcut",
+          "successRate": 62.5,
+          "medianCyclesToFood": 1150,
+          "meanCyclesAll": 1406,
+          "meanDistPx": 1821,
+          "spikesPerCycle": 31.75,
+          "meanLR": -2.28
+        },
+        {
+          "config": "calm",
+          "successRate": 60,
+          "medianCyclesToFood": 914.5,
+          "meanCyclesAll": 1329,
+          "meanDistPx": 1719,
+          "spikesPerCycle": 31.509,
+          "meanLR": -2.25
+        },
+        {
+          "config": "all",
+          "successRate": 45,
+          "medianCyclesToFood": 965,
+          "meanCyclesAll": 1541,
+          "meanDistPx": 2010,
+          "spikesPerCycle": 32.391,
+          "meanLR": -2.35
+        }
+      ]
+    },
+    {
+      "scenario": "B",
+      "seed": 777,
+      "runs": [
+        {
+          "config": "control",
+          "dMotor0": 666,
+          "dMotor50": 804,
+          "dFwd50": 160,
+          "reflex": "yes/yes/yes"
+        },
+        {
+          "config": "chemotaxis",
+          "dMotor0": -1128,
+          "dMotor50": -1712,
+          "dFwd50": -296,
+          "reflex": "yes/yes/yes"
+        },
+        {
+          "config": "escape",
+          "dMotor0": -877,
+          "dMotor50": -469,
+          "dFwd50": 321,
+          "reflex": "yes/yes/yes"
+        },
+        {
+          "config": "shortcut",
+          "dMotor0": 1241,
+          "dMotor50": 738,
+          "dFwd50": -296,
+          "reflex": "yes/yes/yes"
+        },
+        {
+          "config": "calm",
+          "dMotor0": 666,
+          "dMotor50": 1017,
+          "dFwd50": 263,
+          "reflex": "yes/yes/yes"
+        },
+        {
+          "config": "all",
+          "dMotor0": 474,
+          "dMotor50": -8,
+          "dFwd50": 94,
+          "reflex": "yes/—/yes"
+        }
+      ]
+    }
+  ]
+}
