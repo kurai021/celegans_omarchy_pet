@@ -187,18 +187,23 @@ function scenarioA() {
   const dr = { x: cx + 140, y: cy + 80 };   // ahead-LEFT
   const nose = (sx) => (x, y) => fieldAt(sx, FIELD_RADIUS, x, y);
 
-  const mktrial = (name, weight, sources, cellpicks) => {
+  // Channel keys must match injectChannels(): {w, forward, left, right}.
+  // A previous version used {w, f, l, r} here, which never injected anything
+  // (all Scenario A rows were identical to the sham). Fixed 2026-09-28.
+  const mktrial = (name, channel, weight, sources, cellpicks) => {
     const brain = newBrain();
     const sim = { touchCooldown: 0, pendingTouchSide: "none", pendingTouchScale: 1,
-      smell: { sf: 0, sl: 0, sr: 0 }, thermo: { w: 0, f: 0, l: 0, r: 0 },
-      chemB: { w: 0, f: 0, l: 0, r: 0 }, tail: { cooldown: 0, side: "none", scale: 1 } };
+      smell: { sf: 0, sl: 0, sr: 0 }, thermo: { w: 0, forward: 0, left: 0, right: 0 },
+      chemB: { w: 0, forward: 0, left: 0, right: 0 }, tail: { cooldown: 0, side: "none", scale: 1 } };
     let L = 0, R = 0, sumLR = 0, totalFired = 0;
     const quarters = [0, 0, 0, 0];   // fires per 100-cycle quarter
     const win = [];
     for (let cyc = 0; cyc < 400; cyc++) {
       const p3 = probe3(nose(sources), cx, cy, rot);
-      sim.thermo = { w: weight, f: p3.f, l: p3.l, r: p3.r };
-      sim.chemB = { w: 0, f: 0, l: 0, r: 0 };
+      sim.thermo = { w: 0, forward: 0, left: 0, right: 0 };
+      sim.chemB = { w: 0, forward: 0, left: 0, right: 0 };
+      if (channel === "thermo") sim.thermo = { w: weight, forward: p3.f, left: p3.l, right: p3.r };
+      else if (channel === "chemB") sim.chemB = { w: weight, forward: p3.f, left: p3.l, right: p3.r };
       const mk = brainCycle(brain, sim);
       L += mk.left; R += mk.right; sumLR += mk.left - mk.right;
       totalFired += brain.firedThisCycle.length;
@@ -216,14 +221,14 @@ function scenarioA() {
   const picksAFD = ["AFDL", "AFDR", "AIYL", "AIYR"];
   const picksAWA = ["AWAL", "AWAR", "AIZL", "AIZR"];
   const runs = [
-    mktrial("sham (no source)", 0, [], picksAFD),
-    mktrial("🔥 thermo · src ahead-R", THERMO_BASE, [dl], picksAFD),
-    mktrial("🔥 thermo · src ahead-L", THERMO_BASE, [dr], picksAFD),
-    mktrial("🧪 chem-B · src ahead-R", CHEM_B_BASE, [dl], picksAWA),
-    mktrial("🧪 chem-B · src ahead-L", CHEM_B_BASE, [dr], picksAWA),
-    mktrial("🔥 thermo x5 · src ahead-R", THERMO_BASE * 5, [dl], picksAFD),
-    mktrial("🔥 thermo x5 · src ahead-L", THERMO_BASE * 5, [dr], picksAFD),
-    mktrial("🧪 chem-B x5 · src ahead-R", CHEM_B_BASE * 5, [dl], picksAWA),
+    mktrial("sham (no source)", null, 0, [], picksAFD),
+    mktrial("🔥 thermo · src ahead-R", "thermo", THERMO_BASE, [dl], picksAFD),
+    mktrial("🔥 thermo · src ahead-L", "thermo", THERMO_BASE, [dr], picksAFD),
+    mktrial("🧪 chem-B · src ahead-R", "chemB", CHEM_B_BASE, [dl], picksAWA),
+    mktrial("🧪 chem-B · src ahead-L", "chemB", CHEM_B_BASE, [dr], picksAWA),
+    mktrial("🔥 thermo x5 · src ahead-R", "thermo", THERMO_BASE * 5, [dl], picksAFD),
+    mktrial("🔥 thermo x5 · src ahead-L", "thermo", THERMO_BASE * 5, [dr], picksAFD),
+    mktrial("🧪 chem-B x5 · src ahead-R", "chemB", CHEM_B_BASE * 5, [dl], picksAWA),
   ];
   console.log("config               L      R    bias  spk/cyc  q1  q2   q3  q4  target cell fires");
   for (const r of runs) {
@@ -245,8 +250,8 @@ function scenarioB() {
   const runWalk = (cfg, rng) => {
     const brain = newBrain();
     const sim = { touchCooldown: 0, pendingTouchSide: "none", pendingTouchScale: 1,
-      smell: { sf: 0, sl: 0, sr: 0 }, thermo: { w: 0, f: 0, l: 0, r: 0 },
-      chemB: { w: 0, f: 0, l: 0, r: 0 }, tail: { cooldown: 0, side: "none", scale: 1 } };
+      smell: { sf: 0, sl: 0, sr: 0 }, thermo: { w: 0, forward: 0, left: 0, right: 0 },
+      chemB: { w: 0, forward: 0, left: 0, right: 0 }, tail: { cooldown: 0, side: "none", scale: 1 } };
     let x = ARENA_W / 2 - BODY_W / 2, y = ARENA_H / 2 - BODY_H / 2;
     let rotation = rng() * 360, steerLean = 0, randomTurnFactor = 0, lastSmellF = 0;
     let dist = 0, sumLR = 0, hits = 0;
@@ -287,10 +292,13 @@ function scenarioB() {
       const ccx = x + BODY_W / 2, ccy = y + BODY_H / 2;
       const q3 = probe3((fx, fy) => fieldAt(src, FIELD_RADIUS, fx, fy), ccx, ccy, rotation);
       lastSmellF = 0;
-      if (cfg.thermo) sim.thermo = { w: cfg.weight, f: q3.f, l: q3.l, r: q3.r };
-      else sim.thermo = { w: 0, f: 0, l: 0, r: 0 };
-      if (cfg.chemB) sim.chemB = { w: cfg.weight, f: q3.f, l: q3.l, r: q3.r };
-      else sim.chemB = { w: 0, f: 0, l: 0, r: 0 };
+      // Fixed 2026-09-28: keys must be {w, forward, left, right} to match
+      // injectChannels(); the old {w, f, l, r} keys injected nothing, so the
+      // pre-fix Scenario B differences were RNG noise, not taxis.
+      if (cfg.thermo) sim.thermo = { w: cfg.weight, forward: q3.f, left: q3.l, right: q3.r };
+      else sim.thermo = { w: 0, forward: 0, left: 0, right: 0 };
+      if (cfg.chemB) sim.chemB = { w: cfg.weight, forward: q3.f, left: q3.l, right: q3.r };
+      else sim.chemB = { w: 0, forward: 0, left: 0, right: 0 };
     }
     const dx = (x + BODY_W / 2) - cx0, dy = (y + BODY_H / 2) - cy0;
     const toSrc = { dx: cfg.sourceX - cx0, dy: cfg.sourceY - cy0 };

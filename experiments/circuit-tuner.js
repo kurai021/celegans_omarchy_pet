@@ -241,7 +241,9 @@ function scenarioA() {
     for (let t = 0; t < trials; t++) {
       const pellet = PELLET_SPOTS[t % PELLET_SPOTS.length];
       const r = runTrial(PRESETS[name], pellet, rnd);
-      if (r.success) { acc.ok++; acc.cyc += r.cyclesToFood; }
+      // Fixed 2026-09-28: foundCyc was never filled, so the median column was
+      // always "-". Record each success so the median is real.
+      if (r.success) { acc.ok++; acc.cyc += r.cyclesToFood; acc.foundCyc.push(r.cyclesToFood); }
       acc.allCyc += r.cycles; acc.dist += r.distance; acc.spk += r.spikesPerCycle; acc.lr += r.meanLR;
     }
     const n = trials;
