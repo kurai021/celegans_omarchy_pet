@@ -81,10 +81,10 @@ with its harness, results and a human-readable reading.
 - **Phase B — Stimulus Lab** (done): validates the Lab overlay's thermo,
   chemical-B and tail-touch channels the same way — real `Celegans.js`, real
   injection code, reproducible seeds. Bottom line: the channels hit real cells
-  with real synapses, the tail poke is a strong reliable reflex, and thermo /
-  chemical-B couple into the connectome only with amplification (and remain
-  fragile seed-to-seed) — which is the honest frontier the circuit phase
-  opened.
+  with real synapses already at panel gains (Scenario A fires the correct
+  targets), the tail poke is a strong deterministic reflex (11/12 phases), and
+  navigation effects stay fragile seed-to-seed — which is the honest frontier
+  the circuit phase opened.
   Full method and numbers in
   [`experiments/README.md`](experiments/README.md).
 
@@ -93,7 +93,7 @@ with its harness, results and a human-readable reading.
   changes the worm — with the same patch engine the overlay uses. Bottom line:
   a self-check proves the editor sees the real base weights (3689 synapses,
   negatives included), and the presets measurably reshape the tail reflex but
-  do not rescue aux-off navigation at the tested scale. The harness is the
+  do not rescue aux-off navigation in either tested seed. The harness is the
   referee (`node experiments/circuit-tuner.js`).
   Full method and numbers in
   [`experiments/README.md`](experiments/README.md).

@@ -145,19 +145,31 @@ The worm holds one pose facing a field source placed ahead-left/ahead-right;
 only the brain runs. Question: does arming the channel activate the real target
 cells (fires over 400 cycles) versus the sham?
 
+> Harness fix 2026-09-28: Scenario A previously built the stimulus as
+> `{w, f, l, r}`, but `injectChannels()` reads `{w, forward, left, right}`,
+> so every row was identical to the sham and the old "sub-threshold" reading
+> measured nothing. The table below is the corrected run (deterministic: the
+> brain uses no RNG, so both seeds agree).
+
 | config | AFDL | AFDR | AWAL | AWAR | AIZL | motor bias (L−R) |
 |---|---|---|---|---|---|---|
 | sham (no source) | 0 | 5 | — | — | — | −914 |
-| 🔥 thermo, panel gain | 0 | 5 | — | — | — | −914 |
-| 🧪 chem-B, panel gain | — | — | 0 | 20 | 133 | −914 |
-| 🔥 therm / 🧪 chem-B ×5 | 0 | 5 | 0 | 20 | 133 | −914 |
+| 🔥 thermo R, panel gain (30) | 0 | 65 | — | — | — | −814 |
+| 🔥 thermo L, panel gain (30) | 42 | 5 | — | — | — | −721 |
+| 🧪 chem-B R, panel gain (45) | — | — | 8 | 123 | 136 | −868 |
+| 🧪 chem-B L, panel gain (45) | — | — | 73 | 26 | 139 | −912 |
+| 🔥 thermo R ×5 (150) | 16 | 158 | — | — | — | −817 |
+| 🔥 thermo L ×5 (150) | 142 | 25 | — | — | — | −907 |
+| 🧪 chem-B R ×5 (225) | — | — | 30 | 184 | 135 | −918 |
 
-(neural wake ~31 neurons/cycle in every row — indistinguishable within noise.)
+(neural wake ~31 neurons/cycle in every row.)
 
-Result: **at the field distances and panel gains the Lab can express, the
-injected charge lands below spiking threshold: the target cells do not fire and
-the motor bias does not move.** The compound injection (balance + forward
-drive) largely cancels inside the cell, leaving a sub-threshold residual.
+Result: **at panel gains the injected charge already drives the real target
+cells above threshold** (AFDR 5→65, AWAR 20→123 with the correct side
+dominating, and the L/R mirror flips the side as the wiring should). The
+panel readout therefore shows real fires, not a sub-threshold residual; the
+live "crank the slider" hint covers far-field/low-probe cases where the charge
+is genuinely small.
 
 ### Scenario B — navigation consequence, auxiliary layer OFF
 
@@ -167,78 +179,85 @@ navigation layer is disabled, so **any** directional effect must come from the
 connectome itself). Readout: accumulated displacement projected onto the
 source direction, and % of trials finishing closer to the source.
 
+> Harness fix 2026-09-28: Scenario B had the same `{f, l, r}` vs
+> `{forward, left, right}` key bug, so the old table was RNG noise between
+> configs (zero injection). Corrected numbers below.
+
 | config | proj→source (20260914) | toward% | proj→source (777) | toward% |
 |---|---|---|---|---|
 | sham (no source) | +4 | 44 % | −129 | 19 % |
-| 🔥 thermo @ panel max (30) | −33 | 25 % | +36 | 56 % |
-| 🧪 chem-B @ panel max (45) | +68 | 56 % | −24 | 38 % |
-| 🔥 thermo ×3 (90) | **+90** | **75 %** | +28 | 50 % |
-| 🧪 chem-B ×3 (135) | **+92** | **69 %** | −8 | 50 % |
-| 🔥 thermo ×5 (150) | −8 | 44 % | **+110** | **75 %** |
-| 🧪 chem-B ×5 (225) | +60 | 69 % | +11 | 50 % |
+| 🔥 thermo @ panel max (30) | −61 | 31 % | +34 | 50 % |
+| 🧪 chem-B @ panel max (45) | **+118** | **75 %** | +43 | 69 % |
+| 🔥 thermo ×3 (90) | **+80** | **69 %** | +31 | 50 % |
+| 🧪 chem-B ×3 (135) | +7 | 50 % | −56 | 38 % |
+| 🔥 thermo ×5 (150) | +1 | 50 % | +37 | 56 % |
+| 🧪 chem-B ×5 (225) | −1 | 38 % | +39 | 63 % |
 
-Result: a directional gain *toward* the source sometimes appears (20260914:
-sham +4 → thermo ×3 +90 / chem-B ×3 +92; 777: thermo ×5 +110), but the
-magnitude flips between seeds and gains. The connectome *can* turn toward a
-heat/chemical source through its own wiring — but the effect is weak and
-noisy, exactly the Phase C pattern (`aux-off` ≈ 60 %, amplified strong
-configs collapse).
+Result: a directional gain *toward* the source appears in some seed/gain
+cells (20260914 chem-B @45 +118 / 75 %, thermo ×3 +80 / 69 %; 777 stays near
+chance), but it does not replicate across seeds or scale with gain — ×5
+collapses back to chance in both seeds. The connectome *can* turn toward a
+heat/chemical source through its own wiring, but the effect is fragile and
+seed-dependent, exactly the Phase C pattern. The live **⚡ ×3 amplify**
+toggle (thermo 90, chem-B 135) is therefore documented as the gain where an
+effect was seen in one seed, not as a reliable homing recipe.
 
 ### Scenario C — tail poke, phase sweep
 
 One symmetric `PLML/PLMR` poke (150 charge, 4 cycles), launched at 12
 different network phases (cycle 0, 10, … 110). Readout: change in total motor
-output over the following 120 cycles versus a sham (both seeds).
+output over the following 120 cycles versus a sham.
 
-| poke @ cycle | Δ motor (20260914) | Δ motor (777) |
+> Correction 2026-09-28: this sweep uses no RNG (the brain is deterministic),
+> so both seeds give identical numbers. The old two-seed table had no backing
+> artifact for seed 777 and is replaced by the single deterministic sweep.
+
+| poke @ cycle | Δ motor | response? |
 |---|---|---|
-| 0 | +666 | +881 |
-| 10 | **0** | +28 |
-| 20 | +1526 | +58 |
-| 30 | +295 | +131 |
-| 40 | +1672 | +1 |
-| 50 | +804 | +18 |
-| 60 | −251 | **−9** |
-| 70 | +837 | +125 |
-| 80 | +152 | **−5** |
-| 90 | +60 | +83 |
-| 100 | +643 | +8 |
-| 110 | −88 | **−2** |
-| windows with response | 11 / 12 | 8 / 12 |
+| 0 | +666 | yes |
+| 10 | 0 | — |
+| 20 | +1526 | yes |
+| 30 | +295 | yes |
+| 40 | +1672 | yes |
+| 50 | +804 | yes |
+| 60 | −251 | yes |
+| 70 | +837 | yes |
+| 80 | +152 | yes |
+| 90 | +60 | yes |
+| 100 | +643 | yes |
+| 110 | −88 | yes |
+| windows with response | 11 / 12 |  |
 
 Result: the tail poke is a **strong, mostly-reliable reflex** (a single 150
-charge over 4 cycles reliably shifts the worm's motor output), with a handful
-of phases where the same charge is absorbed. This matches the live pet, whose
-poke visibly twitches it.
+charge over 4 cycles shifts the worm's motor output in 11 of 12 phases; only
+the cycle-10 window absorbs it). This matches the live pet, whose poke
+visibly twitches it.
 
 ### Reading (honest)
 
 **Real (measurable):**
 - The channels target real cells with real synapses, and the injection uses
   the exact mechanism the food-sense pathway uses (Phase C validated).
-- The tail poke propagates to the motor pool in most phases — it is a genuine,
-  behaviorally visible reflex.
-- Thermo and chem-B **do** couple into the connectome: at ×3 amplification a
-  toward-source bias appears in at least one seed for both channels and never
-  in the sham.
+- Scenario A proves the coupling at the cell level: panel gains already fire
+  the correct side's targets (AFDR 5→65, AWAR 20→123, mirror flips with the
+  source side).
+- The tail poke propagates to the motor pool in 11 of 12 phases — it is a
+  genuine, behaviorally visible reflex.
 
 **Not (or fragile):**
-- At the gains the current panel's sliders *alone* allow (thermo ≤ 30,
-  chem-B ≤ 45), the injected charge stays sub-threshold in a mid-distance
-  field: the Lab readouts would show no cell activation. Amplification is
-  required — the live panel ships it as the **⚡ ×3 amplify** toggle, which maps
-  **exactly** to the measured gains above (thermo 90, chem-B 135); a live
-  probe → charge readout shows the sub-threshold picture instead of hiding it.
-- The directional effect is seed-dependent (not a reliable homing signal) and
-  collapses at the highest amplification (×5), reproducing Phase C's
-  overdrive/saturation pattern.
+- The *navigation* effect (Scenario B, aux off) is seed-dependent, not a
+  reliable homing signal: chem-B @45 helps in both seeds (+118/75 % and
+  +43/69 %), thermo ×3 helps only in 20260914 (+80/69 % vs +31/50 %), and ×5
+  collapses to chance in both seeds — the Phase C overdrive pattern.
+- The live panel's **⚡ ×3 amplify** toggle maps exactly to gains 90/135, but
+  those are documented as "where an effect was once seen", not as a
+  guaranteed taxis recipe. The live probe readout shows the max over the
+  three injection probes, so a small number honestly means "no drive".
 
 **Finding**: the Lab measures the *real wiring*, and that wiring is:
-  strongly observable for tail touch, weakly/fragilely observable for thermo
-  and chemical-B. This is not a bug to hide: it is the honest frontier that
-  phase **A** (circuit tuning) is meant to open — the Lab sliders exist to
-  explore that amplification frontier, with the numbers above saying *how much*
-  amplification is on the edge and how unreliable the regime is.
+  strongly observable for tail touch and cell-level thermo/chemical-B,
+  weakly/fragilely observable for navigation. This is not a bug to hide: it
+  is the honest frontier that phase **A** (circuit tuning) is meant to open.
 
 ### Files
 
@@ -289,21 +308,26 @@ Output: console tables + `experiments/results/circuit-tuner-<seed>.json` +
 `experiments/results/circuit-A-<seed>.tsv`. A failed base-weight self-check
 aborts the run.
 
-### Scenario A — patches vs. food-searching (aux OFF), 40 trials/apron
+### Scenario A — patches vs. food-searching (aux OFF), 40 trials per config
 
-| config | success% | medCyc | meanCyc | dist px | spk/cyc | meanLR |
-|---|---|---|---|---|---|---|
-| control | 52.5 % | — | 1478 | 1907 | 31.64 | −2.28 |
-| chemotaxis ↑ | 50 % | — | 1599 | 2075 | 32.18 | −2.29 |
-| escape kick | 55 % | — | 1421 | 1834 | 31.61 | −2.27 |
-| chemo shortcut (new) | 47.5 % | — | 1570 | 2034 | 32.00 | −2.32 |
-| calm touch | 47.5 % | — | 1409 | 1823 | 31.61 | −2.24 |
-| all presets | 55 % | — | 1416 | 1843 | 32.30 | −2.37 |
+> Harness fix 2026-09-28: the median column was always `—` because `foundCyc`
+> was never filled. Medians below are real (cycles to food among successes).
 
-(seed 20260914; median cycles-to-food empty — in aux-off most trials time out,
-mirroring Phase C.)
+| config | success% (20260914) | medCyc | success% (777) | medCyc |
+|---|---|---|---|---|
+| control | 52.5 % | 975 | 42.5 % | 528 |
+| chemotaxis ↑ | 50 % | 1220 | 40 % | 988 |
+| escape kick | 55 % | 933 | 57.5 % | 697 |
+| chemo shortcut (new) | 47.5 % | 1113 | 62.5 % | 1150 |
+| calm touch | 47.5 % | 677 | 60 % | 915 |
+| all presets | 55 % | 855 | 45 % | 965 |
 
-### Scenario B — tail poke burst, patched vs. control (seed 20260914)
+Full means (20260914): meanCyc 1409–1599, dist 1823–2075 px, spikes
+31.5–32.3/cyc, meanLR ≈ −2.3 — flat across configs, mirroring Phase C.
+
+### Scenario B — tail poke burst, patched vs. control
+
+> Deterministic (no RNG in the poke sweep): both seeds agree.
 
 | config | Δmotor @0 | Δmotor @50 | Δfwd @50 | reflex@0/50/110 |
 |---|---|---|---|---|
@@ -327,11 +351,13 @@ mirroring Phase C.)
   rewired pool debounces the poke instead of adding to it), and "all presets"
   mutes the mid-window response. The same poke lands on a rewired brain and the
   observable changes in the same seeded run.
-- Scenario A is a clean negative within this run: none of the presets moves
-  aux-off food-searching (47.5–55 % vs 52.5 % control; distance/spikes flat).
+- Scenario A is a clean negative across both seeds: no preset wins twice
+  (20260914: 47.5–55 % vs 52.5 % control; 777: 40–62.5 % vs 42.5 % control).
+  The "best" preset flips with the seed (shortcut worst in one, best in the
+  other) — exactly what noise looks like against a ~50 % baseline.
 
 **Not (or fragile):**
-- These presets, at these weights, in one seed and N=40 trials, do not create a
+- These presets, at these weights, in two seeds and N=40 trials, do not create a
   better hunter. Given Phase C (amplification collapses taxis, circuit very
   dissipative) and Phase B (directional effects seed-dependent), a handful of
   ±4–16 weight edits is a small change against a noisy ~50 % baseline: the
@@ -365,11 +391,12 @@ or a wiring edit did anything, without reading JavaScript:
   open-again pet is exactly where you left it.
 - **Tail poke is now visible.** Each poke flashes the body (`Pet.flashStartle`)
   on top of the real (subtle) motor response from the wiring.
-- **Thermo / chemical-B show the honest sub-threshold picture.** The Lab reads
-  live `probe → charge` for both channels, plus a hint line ("crank the slider
-  higher") when charge is present but no cell fires yet — and the **⚡ ×3
-  amplify** toggle maps exactly onto the measured ×3 gains (thermo 90,
-  chem-B 135) where the harness saw a real taxis response.
+- **Thermo / chemical-B show the honest picture.** The Lab reads live
+  `probe → charge` (max over the three injection probes) for both channels,
+  plus a hint line ("crank the slider higher") when charge is present but no
+  cell fires yet — and the **⚡ ×3 amplify** toggle maps exactly onto gains
+  thermo 90 / chem-B 135, where the corrected harness saw a taxis effect in
+  one seed (not a guaranteed recipe).
 - **Applied circuits are visible in the HUD.** A 🧬 chip next to the name shows
   how many patches are live from pet.json, so an applied edit is obvious even
   with the Circuit overlay closed.
