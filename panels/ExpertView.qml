@@ -91,15 +91,29 @@ Component.onCompleted: {
     // monitor). Only re-layouts when the behavior context changes.
     function refreshChain() {
         var key = contextName()
-        if (key === contextKey) return
-        contextKey = key
-        activeChain = key === "chemosensation" ? monitor.chainChemo
+        // Already showing this context's chain: nothing to do. A chain
+        // pick that came up empty does NOT count (see below), so this
+        // early return only fires once a real chain is in place.
+        if (key === contextKey && activeChain && activeChain.nodes && activeChain.nodes.length) return
+        var chain = !monitor ? null
+            : key === "chemosensation" ? monitor.chainChemo
             : key === "mechanosensation" ? monitor.chainTouch
             : monitor.chainLocomotion
-        if (!activeChain.nodes) {
+        if (!chain || !chain.nodes || !chain.nodes.length) {
+            // The monitor builds its chains in init(), which only runs when
+            // a lab view first opens — after this view's onCompleted already
+            // called refreshChain() once. Caching the context here anyway
+            // (the old behavior) poisoned every later per-frame retry with
+            // the same key, leaving "no live circuit here yet" until the
+            // pet's state happened to change context. Leave contextKey
+            // untouched so the next retry picks the chain up as soon as
+            // the monitor has built it.
+            activeChain = ({})
             chainLayout = { "pos": {}, "maxX": 1, "nodeCount": 0 }
             return
         }
+        contextKey = key
+        activeChain = chain
         chainLayout = computeChainLayout(activeChain)
     }
 
