@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Shapes
+import qs.Commons as Commons
 import qs.Ui
 
 BarWidget {
@@ -52,6 +53,10 @@ BarWidget {
           x: (parent.width - width) / 2
           y: (parent.height - height) / 2
           iconSize: button.iconSize
+          // Theme colors: the worm takes the theme accent, the head the
+          // bar's own foreground, like every other bar icon.
+          color: Commons.Color.accent
+          headColor: button.foreground
         }
       }
     }
@@ -71,8 +76,8 @@ BarWidget {
   id: worm
 
   property real iconSize: 24
-  property color color: "#00FFF0"
-  property color headColor: "white"
+  property color color: Commons.Color.accent
+  property color headColor: Commons.Color.foreground
 
   width: iconSize
   height: iconSize

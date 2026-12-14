@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import qs.Commons as Commons
 
 // The pet's world: decorative obstacles the worm avoids and food pellets it
 // can smell and eat. Everything lives in this item's coordinate space (the
@@ -9,6 +10,26 @@ import Quickshell.Io
 // real wiring, not hardcoded steering.
 Item {
   id: world
+
+  // Theme colors, live: rocks are a background->foreground shade of the
+  // theme rimmed in accent, food is warning, the Lab fields are urgent
+  // (thermo) and accent (chem-B). The ageing timer already repaints every
+  // 100ms while live; these handlers cover a theme switch between paints.
+  readonly property color themeBackground: Commons.Color.background
+  readonly property color themeForeground: Commons.Color.foreground
+  readonly property color themeAccent: Commons.Color.accent
+  readonly property color themeUrgent: Commons.Color.urgent
+  readonly property color themeWarning: Commons.Color.warning
+  onThemeBackgroundChanged: { if (canvas) canvas.requestPaint() }
+  onThemeForegroundChanged: { if (canvas) canvas.requestPaint() }
+  onThemeAccentChanged: { if (canvas) canvas.requestPaint() }
+  onThemeUrgentChanged: { if (canvas) canvas.requestPaint() }
+  onThemeWarningChanged: { if (canvas) canvas.requestPaint() }
+
+  function css(c, a) {
+    return "rgba(" + Math.round(c.r * 255) + ", " + Math.round(c.g * 255)
+        + ", " + Math.round(c.b * 255) + ", " + a + ")"
+  }
 
   // Obstacle decor is RANDOM: sizes and spots are chosen fresh on the very
   // first start (no world.json yet) and every time the pet's name is reset,
@@ -336,11 +357,11 @@ Item {
         ctx.closePath()
 
         var grad = ctx.createLinearGradient(cx, cy - radY, cx, cy + radY)
-        grad.addColorStop(0, "rgba(38, 60, 82, 0.9)")
-        grad.addColorStop(1, "rgba(10, 16, 26, 0.9)")
+        grad.addColorStop(0, world.css(Commons.Util.mix(world.themeBackground, world.themeForeground, 0.30), 0.92))
+        grad.addColorStop(1, world.css(Commons.Util.mix(world.themeBackground, world.themeForeground, 0.18), 0.92))
         ctx.fillStyle = grad
         ctx.fill()
-        ctx.strokeStyle = "rgba(0, 255, 240, 0.45)"
+        ctx.strokeStyle = world.css(world.themeAccent, 0.45)
         ctx.lineWidth = 1.5
         ctx.stroke()
 
@@ -348,13 +369,13 @@ Item {
         ctx.beginPath()
         ctx.ellipse(cx - radX * 0.28, cy - radY * 0.32, radX * 0.55, radY * 0.42,
                     -0.55, 0.6 * Math.PI, 1.5 * Math.PI)
-        ctx.strokeStyle = "rgba(120, 255, 245, 0.4)"
+        ctx.strokeStyle = world.css(Commons.Util.mix(world.themeAccent, world.themeForeground, 0.4), 0.4)
         ctx.lineWidth = 2
         ctx.stroke()
         ctx.beginPath()
         ctx.ellipse(cx + radX * 0.15, cy + radY * 0.38, radX * 0.6, radY * 0.45,
                     0.4, 0.7 * Math.PI, 1.9 * Math.PI)
-        ctx.strokeStyle = "rgba(0, 0, 0, 0.5)"
+        ctx.strokeStyle = world.css(Commons.Util.mix(world.themeBackground, world.themeForeground, 0.02), 0.55)
         ctx.lineWidth = 3.5
         ctx.stroke()
 
@@ -365,7 +386,7 @@ Item {
         ctx.lineTo(cx + radX * 0.4, cy - radY * 0.12)
         ctx.moveTo(cx - radX * 0.05, cy + radY * 0.12)
         ctx.lineTo(cx + radX * 0.22, cy + radY * 0.42)
-        ctx.strokeStyle = "rgba(0, 0, 0, 0.35)"
+        ctx.strokeStyle = world.css(world.themeForeground, 0.35)
         ctx.lineWidth = 1
         ctx.stroke()
 
@@ -374,7 +395,7 @@ Item {
           ctx.beginPath()
           ctx.arc(cx + (pr() - 0.5) * radX * 1.35, cy + (pr() - 0.5) * radY * 1.35,
                   pr() * 1.4 + 0.4, 0, 2 * Math.PI)
-          ctx.fillStyle = "rgba(120, 255, 245, 0.35)"
+          ctx.fillStyle = world.css(world.themeAccent, 0.35)
           ctx.fill()
         }
       }
@@ -388,15 +409,15 @@ Item {
         ctx.globalAlpha = 0.9
         ctx.beginPath()
         ctx.arc(p.x, py, p.r + 5, 0, 2 * Math.PI)
-        ctx.fillStyle = "rgba(255, 191, 94, 0.22)"
+        ctx.fillStyle = world.css(world.themeWarning, 0.22)
         ctx.fill()
         ctx.beginPath()
         ctx.arc(p.x, py, p.r, 0, 2 * Math.PI)
-        ctx.fillStyle = "#ffbf5e"
+        ctx.fillStyle = world.css(world.themeWarning, 1)
         ctx.fill()
         ctx.beginPath()
         ctx.arc(p.x - 1.5, py - 1.5, 2, 0, 2 * Math.PI)
-        ctx.fillStyle = "rgba(255, 255, 255, 0.85)"
+        ctx.fillStyle = world.css(world.themeForeground, 0.85)
         ctx.fill()
         ctx.globalAlpha = 1
       }
@@ -407,15 +428,15 @@ Item {
         var hs = thermos[th]
         ctx.beginPath()
         ctx.arc(hs.x, hs.y, 16, 0, 2 * Math.PI)
-        ctx.fillStyle = "rgba(255, 140, 40, 0.18)"
+        ctx.fillStyle = world.css(world.themeUrgent, 0.18)
         ctx.fill()
         ctx.beginPath()
         ctx.arc(hs.x, hs.y, 8, 0, 2 * Math.PI)
-        ctx.fillStyle = "rgba(255, 170, 70, 0.5)"
+        ctx.fillStyle = world.css(Commons.Util.mix(world.themeUrgent, world.themeWarning, 0.5), 0.5)
         ctx.fill()
         ctx.beginPath()
         ctx.arc(hs.x, hs.y, 3.5, 0, 2 * Math.PI)
-        ctx.fillStyle = "rgba(255, 230, 160, 0.95)"
+        ctx.fillStyle = world.css(Commons.Util.mix(world.themeWarning, world.themeForeground, 0.6), 0.95)
         ctx.fill()
       }
 
@@ -425,15 +446,15 @@ Item {
         var cs = cbs[cb]
         ctx.beginPath()
         ctx.arc(cs.x, cs.y, 9, 0, 2 * Math.PI)
-        ctx.fillStyle = "rgba(64, 210, 190, 0.25)"
+        ctx.fillStyle = world.css(world.themeAccent, 0.25)
         ctx.fill()
         ctx.beginPath()
         ctx.arc(cs.x, cs.y, 4.5, 0, 2 * Math.PI)
-        ctx.fillStyle = "#40d2be"
+        ctx.fillStyle = world.css(world.themeAccent, 1)
         ctx.fill()
         ctx.beginPath()
         ctx.arc(cs.x - 1, cs.y - 1, 1.5, 0, 2 * Math.PI)
-        ctx.fillStyle = "rgba(255, 255, 255, 0.8)"
+        ctx.fillStyle = world.css(world.themeForeground, 0.8)
         ctx.fill()
       }
     }

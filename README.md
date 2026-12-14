@@ -63,6 +63,7 @@ The plugin uses:
 - **BrainConnector.qml**: Acts as the bridge between the logical simulation and the view.
 - **celegans.js**: Contains the connectome implementation, managing neuron states and membrane potential updates.
 - **PetVisual.qml**: Draws the pet using a QML `Canvas`, creating a sinusoidal undulating effect that varies according to motor activity.
+- **Theme colors**: The worm, the rocks, the food pellets, the Lab stimulus fields and the bar icon take their colors from the current Omarchy theme (`Commons.Color` accent/foreground/background/urgent/warning) instead of hardcoded values, so they follow theme switches live. The worm's startled flash uses the theme's urgent color.
 
 ## 🧪 Experiments
 

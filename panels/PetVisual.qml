@@ -1,10 +1,26 @@
 import QtQuick
+import qs.Commons as Commons
 
 // Purely visual + raw interaction layer. It doesn't know brainController
 // or windowRef: it only draws the undulating body and emits signals.
 Item {
     id: petVisual
     anchors.fill: parent
+
+    // Theme colors, live: accent drives the glow and head, foreground the
+    // body lit from inside, urgent the startled flash. A theme switch
+    // repaints via the handlers below (and sleeping repaints on zzzPhase).
+    readonly property color themeAccent: Commons.Color.accent
+    readonly property color themeForeground: Commons.Color.foreground
+    readonly property color themeUrgent: Commons.Color.urgent
+    onThemeAccentChanged: { if (canvas) canvas.requestPaint() }
+    onThemeForegroundChanged: { if (canvas) canvas.requestPaint() }
+    onThemeUrgentChanged: { if (canvas) canvas.requestPaint() }
+
+    function css(c, a) {
+        return "rgba(" + Math.round(c.r * 255) + ", " + Math.round(c.g * 255)
+            + ", " + Math.round(c.b * 255) + ", " + a + ")"
+    }
 
     signal clicked()
     signal dragged(real dx, real dy)
@@ -42,6 +58,7 @@ Item {
     }
 
     onPhaseChanged: canvas.requestPaint()
+    onZzzPhaseChanged: canvas.requestPaint()
 
     Canvas {
         id: canvas
@@ -75,7 +92,7 @@ Item {
             for (var j = 1; j < points; j++) {
                 ctx.lineTo(path[j].x, path[j].y);
             }
-            ctx.strokeStyle = petVisual.isStartled ? "rgba(255, 60, 100, 0.9)" : "rgba(0, 255, 240, 0.4)";
+            ctx.strokeStyle = petVisual.isStartled ? petVisual.css(petVisual.themeUrgent, 0.9) : petVisual.css(petVisual.themeAccent, 0.4);
             ctx.lineWidth = 14;
             ctx.lineCap = "round";
             ctx.lineJoin = "round";
@@ -87,19 +104,19 @@ Item {
             for (var k = 1; k < points; k++) {
                 ctx.lineTo(path[k].x, path[k].y);
             }
-            ctx.strokeStyle = "rgba(255, 255, 255, 0.85)";
+            ctx.strokeStyle = petVisual.css(petVisual.themeForeground, 0.85);
             ctx.lineWidth = 8;
             ctx.stroke();
 
             // --- 3. WORM HEAD ---
             ctx.beginPath();
             ctx.arc(path[0].x, path[0].y, 6, 0, 2 * Math.PI);
-            ctx.fillStyle = "#00FFF0";
+            ctx.fillStyle = petVisual.css(petVisual.themeAccent, 1);
             ctx.fill();
 
             // --- 4. DREAMING "z" GLYPHS (while napping) ---
             if (petVisual.sleeping) {
-                ctx.fillStyle = "rgba(180, 240, 245, 1)";
+                ctx.fillStyle = petVisual.css(petVisual.themeForeground, 1);
                 ctx.font = "bold 11px monospace";
                 var zDrop = petVisual.zzzPhase;
                 for (var zi = 0; zi < 3; zi++) {
