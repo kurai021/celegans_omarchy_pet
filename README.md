@@ -18,7 +18,7 @@ omarchy plugin add https://github.com/kurai021/celegans_omarchy_pet.git --enable
 
 ## 🕹️ Usage
 
-- **Open**: Click the `🪱 Pet` button in the Omarchy bar.
+- **Open**: Click the worm icon in the Omarchy bar.
 - **Interaction**: 
   - **Touch**: Click on the worm's body to stimulate its tactile neurons.
   - **Move**: You can manually drag the pet across the window.

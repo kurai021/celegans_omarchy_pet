@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Shapes
 import qs.Ui
 
 BarWidget {
@@ -46,18 +47,105 @@ BarWidget {
     anchors.fill: parent
     bar: root.bar
     iconComponent: Component {
-      Image {
-        anchors.fill: parent
-        source: Qt.resolvedUrl("assets/icon.svg")
-        fillMode: Image.PreserveAspectFit
-        sourceSize.width: 48
-        sourceSize.height: 48
-        smooth: true
+      Item {
+        WormIcon {
+          x: (parent.width - width) / 2
+          y: (parent.height - height) / 2
+          iconSize: button.iconSize
+        }
       }
     }
     tooltipText: "Open C. elegans Pet"
     onPressed: function(buttonCode) {
       if (buttonCode === Qt.LeftButton) root.toggle()
     }
+  }
+
+  // The bar worm, drawn natively with Shape instead of an <Image> over an
+  // SVG file: no font (emoji or Nerd Font) and no Qt SVG plugin involved, so
+  // it renders the same on every machine. Coordinates mirror the old
+  // assets/icon.svg artwork on a 24x24 canvas. Inline on purpose: a new
+  // .qml file in this directory is not picked up as a type by the
+  // already-running shell process, so the live bar would never see it.
+  component WormIcon: Item {
+  id: worm
+
+  property real iconSize: 24
+  property color color: "#00FFF0"
+  property color headColor: "white"
+
+  width: iconSize
+  height: iconSize
+  implicitWidth: iconSize
+  implicitHeight: iconSize
+
+  Shape {
+    anchors.fill: parent
+    antialiasing: true
+    layer.enabled: true
+    layer.samples: 4
+
+    // Soft underlay, same path as the main stroke.
+    ShapePath {
+      fillColor: "transparent"
+      joinStyle: ShapePath.RoundJoin
+      capStyle: ShapePath.RoundCap
+      strokeColor: Qt.rgba(worm.color.r, worm.color.g, worm.color.b, 0.45)
+      strokeWidth: worm.height * 5 / 24
+      startX: worm.width * 3.5 / 24
+      startY: worm.height * 18 / 24
+      PathCubic {
+        x: worm.width * 12 / 24
+        y: worm.height * 12.5 / 24
+        control1X: worm.width * 6 / 24
+        control1Y: worm.height * 7 / 24
+        control2X: worm.width * 10.5 / 24
+        control2Y: worm.height * 8 / 24
+      }
+      PathCubic {
+        x: worm.width * 20.5 / 24
+        y: worm.height * 10 / 24
+        control1X: worm.width * 13.5 / 24
+        control1Y: worm.height * 17 / 24
+        control2X: worm.width * 18 / 24
+        control2Y: worm.height * 18 / 24
+      }
+    }
+    ShapePath {
+      fillColor: "transparent"
+      joinStyle: ShapePath.RoundJoin
+      capStyle: ShapePath.RoundCap
+      strokeColor: worm.color
+      strokeWidth: worm.height * 2.6 / 24
+      startX: worm.width * 3.5 / 24
+      startY: worm.height * 18 / 24
+      PathCubic {
+        x: worm.width * 12 / 24
+        y: worm.height * 12.5 / 24
+        control1X: worm.width * 6 / 24
+        control1Y: worm.height * 7 / 24
+        control2X: worm.width * 10.5 / 24
+        control2Y: worm.height * 8 / 24
+      }
+      PathCubic {
+        x: worm.width * 20.5 / 24
+        y: worm.height * 10 / 24
+        control1X: worm.width * 13.5 / 24
+        control1Y: worm.height * 17 / 24
+        control2X: worm.width * 18 / 24
+        control2Y: worm.height * 18 / 24
+      }
+    }
+  }
+
+  // Head at the end of the curve.
+  Rectangle {
+    x: worm.width * 20.5 / 24 - width / 2
+    y: worm.height * 10 / 24 - height / 2
+    width: worm.width * 3.8 / 24
+    height: width
+    radius: width / 2
+    color: worm.headColor
+  }
   }
 }
