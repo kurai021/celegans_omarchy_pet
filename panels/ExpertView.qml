@@ -1,4 +1,5 @@
 import QtQuick
+import qs.Commons as Commons
 import "ConnectomeGraph.js" as GraphData
 
 // Expert View (F4): a read-only window into the live connectome, tied to the
@@ -33,15 +34,26 @@ Item {
     // frame counter: recompute/repaint once per connectome cycle while open
     property int frame: 0
 
-    property var groupColors: {
-        "chemosensation": [0.21, 0.82, 0.67],
-        "mechanosensation": [0.88, 0.64, 0.23],
-        "feeding": [0.81, 0.36, 0.82],
-        "arousal": [0.48, 0.56, 0.88],
-        "environment": [0.44, 0.78, 0.42],
-        "locomotion": [0.35, 0.72, 0.88],
-        "motor": [0.88, 0.42, 0.35],
-        "other": [0.33, 0.38, 0.42]
+    // Group hues derived from the theme tokens, computed per call so a
+    // theme switch applies immediately: each sensory group keeps a
+    // distinct tint built from accent/urgent/warning/muted mixes.
+    function groupColor(group) {
+        var acc = Commons.Color.accent
+        var urg = Commons.Color.urgent
+        var war = Commons.Color.warning
+        var mut = Commons.Color.muted
+        var fg = Commons.Color.foreground
+        var bg = Commons.Color.background
+        switch (group) {
+            case "chemosensation": return acc
+            case "mechanosensation": return war
+            case "feeding": return Commons.Util.mix(urg, fg, 0.3)
+            case "arousal": return Commons.Util.mix(acc, fg, 0.45)
+            case "environment": return Commons.Util.mix(war, acc, 0.5)
+            case "locomotion": return Commons.Util.mix(acc, bg, 0.25)
+            case "motor": return urg
+            default: return mut
+        }
     }
 
     // F3 state -> the real circuit worth watching (drives the active circuit)
@@ -117,11 +129,8 @@ Component.onCompleted: {
     function recentOf(name) { var i = nodeIdx(name); return i === -1 ? 0 : (monitor.recent[i] || 0) }
 
     function nodeColor(group, intensity, alpha) {
-        var c = groupColors[group] || groupColors.other
-        var r = c[0] + (1 - c[0]) * intensity
-        var g = c[1] + (1 - c[1]) * intensity
-        var b = c[2] + (1 - c[2]) * intensity
-        return Qt.rgba(r, g, b, alpha)
+        var c = Commons.Util.mix(groupColor(group), Commons.Color.foreground, intensity)
+        return Commons.Util.alpha(c, alpha)
     }
 
     function shortGroupName(n) {
@@ -170,8 +179,8 @@ Component.onCompleted: {
         id: bg
         anchors.fill: parent
         radius: 14
-        color: Qt.rgba(0.06, 0.08, 0.11, 0.97)
-        border.color: Qt.rgba(0.45, 1, 0.9, 0.25)
+        color: Qt.rgba(Commons.Color.popups.background.r, Commons.Color.popups.background.g, Commons.Color.popups.background.b, 0.97)
+        border.color: Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 0.25)
         border.width: 1
 
         Flickable {
@@ -194,7 +203,7 @@ Component.onCompleted: {
                     Text {
                         id: titleTxt
                         text: "🧠 " + (pet ? pet.petName : "?") + " · expert view"
-                        color: "white"
+                        color: Commons.Color.popups.text
                         font.pixelSize: 18
                         font.bold: true
                     }
@@ -205,15 +214,15 @@ Component.onCompleted: {
                         anchors.verticalCenter: parent.verticalCenter
                         implicitWidth: ctxText.width + 14
                         radius: 9
-                        color: Qt.rgba(0.18, 0.8, 0.75, 0.22)
-                        border.color: Qt.rgba(0.45, 1, 0.9, 0.4)
+                        color: Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 0.22)
+                        border.color: Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 0.4)
                         border.width: 1
 
                         Text {
                             id: ctxText
                             anchors.centerIn: parent
                             text: pet ? pet.stateLabelText : ""
-                            color: "white"
+                            color: Commons.Color.popups.text
                             font.pixelSize: 13
                             font.bold: true
                         }
@@ -228,7 +237,7 @@ Component.onCompleted: {
                         text: "watching the " + (expert.contextKey === "mechanosensation" ? "touch"
                             : expert.contextKey === "chemosensation" ? "chemosensation" : "motor order from " + (pet ? pet.petName : "the pet"))
                             + " circuit — " + (pet ? pet.mindSummary() : "")
-                        color: Qt.rgba(0.82, 0.9, 0.88, 1)
+                        color: Qt.rgba(Commons.Color.popups.text.r, Commons.Color.popups.text.g, Commons.Color.popups.text.b, 1)
                         font.pixelSize: 13
                     }
 
@@ -236,7 +245,7 @@ Component.onCompleted: {
                         id: closeBtn
                         text: "✕"
                         anchors.verticalCenter: parent.verticalCenter
-                        color: Qt.rgba(0.82, 0.9, 0.88, 1)
+                        color: Qt.rgba(Commons.Color.popups.text.r, Commons.Color.popups.text.g, Commons.Color.popups.text.b, 1)
                         font.pixelSize: 17
                         MouseArea {
                             anchors.fill: parent
@@ -260,7 +269,7 @@ Component.onCompleted: {
                                 width: parent.width
                                 elide: Text.ElideRight
                                 text: expert.shortGroupName(modelData)
-                                color: Qt.rgba(0.82, 0.9, 0.88, 1)
+                                color: Qt.rgba(Commons.Color.popups.text.r, Commons.Color.popups.text.g, Commons.Color.popups.text.b, 1)
                                 font.pixelSize: 12
                             }
 
@@ -288,7 +297,7 @@ Component.onCompleted: {
                                             if (idx >= 0 && line[idx] > v) v = line[idx]
                                         }
                                         var barH = Math.max(1, v * (h - 2))
-                                        ctx.fillStyle = Qt.rgba(0.3, 1, 0.9, 0.3 + 0.6 * v)
+                                        ctx.fillStyle = Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 0.3 + 0.6 * v)
                                         ctx.fillRect(i, h - barH, 1, barH)
                                     }
                                 }
@@ -298,19 +307,19 @@ Component.onCompleted: {
                                 width: parent.width
                                 height: 5
                                 radius: 2
-                                color: Qt.rgba(1, 1, 1, 0.12)
+                                color: Qt.rgba(Commons.Color.foreground.r, Commons.Color.foreground.g, Commons.Color.foreground.b, 0.12)
                                 Rectangle {
                                     width: parent.width * Math.max(0, Math.min(1,
                                         expert.monitor ? expert.monitor.groupWeights[model.index] : 0))
                                     height: parent.height
                                     radius: 2
-                                    color: "#35d0ac"
+                                    color: Commons.Color.accent
                                 }
                             }
 
                             Text {
                                 text: "derived 0–1"
-                                color: Qt.rgba(0.55, 0.65, 0.65, 1)
+                                color: Qt.rgba(Commons.Color.muted.r, Commons.Color.muted.g, Commons.Color.muted.b, 1)
                                 font.pixelSize: 11
                             }
                         }
@@ -329,7 +338,7 @@ Component.onCompleted: {
 
                         Text {
                             text: "neuron matrix · " + expert.graphCount + " cells"
-                            color: Qt.rgba(0.82, 0.9, 0.88, 1)
+                            color: Qt.rgba(Commons.Color.popups.text.r, Commons.Color.popups.text.g, Commons.Color.popups.text.b, 1)
                             font.pixelSize: 13
                             font.bold: true
                         }
@@ -355,7 +364,7 @@ Component.onCompleted: {
 
                             function cellColor(i) {
                                 var ch = expert.monitor ? (expert.monitor.charges[i] || 0) : 0
-                                if (ch < 0.0001) return Qt.rgba(0.1, 0.12, 0.15, 0.8)
+                                if (ch < 0.0001) return Commons.Util.alpha(Commons.Util.mix(Commons.Color.background, Commons.Color.foreground, 0.08), 0.8)
                                 return expert.nodeColor(GraphData.graphGroupOf()[GraphData.graphNodes()[i]], ch, 0.9)
                             }
 
@@ -371,11 +380,11 @@ Component.onCompleted: {
                                     ctx.fillStyle = cellColor(i)
                                     ctx.fillRect(x + 1, y + 1, cs - 2, cs - 2)
                                     if (expert.monitor && expert.monitor.fired[i]) {
-                                        ctx.strokeStyle = "white"
+                                        ctx.strokeStyle = Commons.Color.popups.text
                                         ctx.lineWidth = 1.5
                                         ctx.strokeRect(x + 1, y + 1, cs - 2, cs - 2)
                                     } else if (expert.recentOf(GraphData.graphNodes()[i]) > 0.35) {
-                                        ctx.strokeStyle = Qt.rgba(0.3, 1, 0.9, 0.8)
+                                        ctx.strokeStyle = Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 0.8)
                                         ctx.lineWidth = 1
                                         ctx.strokeRect(x + 1, y + 1, cs - 2, cs - 2)
                                     }
@@ -408,19 +417,19 @@ Component.onCompleted: {
                             }
                             Text {
                                 text: "charge (acc. input / threshold)"
-                                color: Qt.rgba(0.7, 0.8, 0.8, 1)
+                                color: Qt.rgba(Commons.Color.muted.r, Commons.Color.muted.g, Commons.Color.muted.b, 1)
                                 font.pixelSize: 12
                                 anchors.verticalCenter: parent.verticalCenter
                             }
                             Text {
                                 text: "·  ⬜ fired last cycle"
-                                color: Qt.rgba(0.7, 0.8, 0.8, 1)
+                                color: Qt.rgba(Commons.Color.muted.r, Commons.Color.muted.g, Commons.Color.muted.b, 1)
                                 font.pixelSize: 12
                                 anchors.verticalCenter: parent.verticalCenter
                             }
                             Text {
                                 text: "·  recently active"
-                                color: Qt.rgba(0.3, 1, 0.9, 0.9)
+                                color: Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 0.9)
                                 font.pixelSize: 12
                                 anchors.verticalCenter: parent.verticalCenter
                             }
@@ -434,13 +443,12 @@ Component.onCompleted: {
                                     width: 14
                                     height: 14
                                     radius: 2
-                                    color: Qt.rgba(expert.groupColors[modelData][0],
-                                        expert.groupColors[modelData][1], expert.groupColors[modelData][2], 0.9)
+                                    color: Commons.Util.alpha(expert.groupColor(modelData), 0.9)
                                 }
                             }
                             Text {
                                 text: "group tints (refer to the circuit)"
-                                color: Qt.rgba(0.55, 0.65, 0.65, 1)
+                                color: Qt.rgba(Commons.Color.muted.r, Commons.Color.muted.g, Commons.Color.muted.b, 1)
                                 font.pixelSize: 11
                                 anchors.verticalCenter: parent.verticalCenter
                             }
@@ -454,7 +462,7 @@ Component.onCompleted: {
 
                         Text {
                             text: "active circuit · real edges"
-                            color: Qt.rgba(0.82, 0.9, 0.88, 1)
+                            color: Qt.rgba(Commons.Color.popups.text.r, Commons.Color.popups.text.g, Commons.Color.popups.text.b, 1)
                             font.pixelSize: 13
                             font.bold: true
                         }
@@ -506,7 +514,7 @@ Component.onCompleted: {
                                 var layout = expert.chainLayout
                                 var chain = expert.activeChain
                                 if (!layout || !layout.pos || layout.nodeCount === 0 || !chain || !chain.nodes) {
-                                    ctx.fillStyle = Qt.rgba(0.3, 0.55, 0.5, 0.8)
+                                    ctx.fillStyle = Qt.rgba(Commons.Color.muted.r, Commons.Color.muted.g, Commons.Color.muted.b, 0.8)
                                     ctx.font = "13px sans-serif"
                                     ctx.fillText("no live circuit here yet", 8, 18)
                                     return
@@ -528,7 +536,7 @@ Component.onCompleted: {
                                     var x2 = xPad + p2.x * nW + nW / 2
                                     var y2 = yPad + p2.y * nH + 8
                                     var act = Math.max(0.08, expert.chargeOf(e[0]) * 2)
-                                    ctx.strokeStyle = Qt.rgba(0.25, 1, 0.9, act)
+                                    ctx.strokeStyle = Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, act)
                                     ctx.lineWidth = Math.min(3, 1 + e[2] / 22)
                                     ctx.beginPath()
                                     ctx.moveTo(x1, y1)
@@ -561,7 +569,7 @@ Component.onCompleted: {
                                     ctx.fillStyle = expert.nodeColor(grp, ch, 0.95)
                                     ctx.fill()
                                     if (expert.firedOf(nn)) {
-                                        ctx.strokeStyle = "white"
+                                        ctx.strokeStyle = Commons.Color.popups.text
                                         ctx.lineWidth = 1.5
                                         ctx.stroke()
                                     }
@@ -571,7 +579,7 @@ Component.onCompleted: {
                                         ctx.stroke()
                                     }
                                     if (isLabel(nn)) {
-                                        ctx.fillStyle = "white"
+                                        ctx.fillStyle = Commons.Color.popups.text
                                         ctx.font = "11px sans-serif"
                                         ctx.fillText(nn, cx - 10, cy - rad - 3)
                                     }
@@ -584,7 +592,7 @@ Component.onCompleted: {
                             id: inspector
                             width: parent.width
                             wrapMode: Text.Wrap
-                            color: "white"
+                            color: Commons.Color.popups.text
                             font.pixelSize: 12
                             text: expert.inspectorText()
                         }
@@ -593,7 +601,7 @@ Component.onCompleted: {
                             width: parent.width
                             wrapMode: Text.Wrap
                             text: "charge = accumulated synaptic input (model units, capped at the firing threshold). Bars/sparklines are derived from sums of real charge; every circuit node and edge is an actual connection in Celegans.js."
-                            color: Qt.rgba(0.55, 0.65, 0.65, 1)
+                            color: Qt.rgba(Commons.Color.muted.r, Commons.Color.muted.g, Commons.Color.muted.b, 1)
                             font.pixelSize: 11
                         }
                     }

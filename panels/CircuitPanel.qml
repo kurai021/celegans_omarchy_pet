@@ -1,4 +1,5 @@
 import QtQuick
+import qs.Commons as Commons
 import "ConnectomeGraph.js" as GraphData
 
 // Phase A Circuit Lab: tune the REAL synapses (absolute weight overrides on
@@ -467,8 +468,8 @@ Item {
         id: bg
         anchors.fill: parent
         radius: 14
-        color: Qt.rgba(0.06, 0.08, 0.11, 0.97)
-        border.color: Qt.rgba(0.9, 0.75, 1, 0.28)
+        color: Qt.rgba(Commons.Color.popups.background.r, Commons.Color.popups.background.g, Commons.Color.popups.background.b, 0.97)
+        border.color: Commons.Util.alpha(Commons.Util.mix(Commons.Color.accent, Commons.Color.foreground, 0.3), 0.28)
         border.width: 1
 
         Flickable {
@@ -491,7 +492,7 @@ Item {
                     Text {
                         id: titleTxt
                         text: "🧬 " + (pet ? pet.petName : "?") + " · circuit lab"
-                        color: "white"
+                        color: Commons.Color.popups.text
                         font.pixelSize: 18
                         font.bold: true
                     }
@@ -502,15 +503,15 @@ Item {
                         anchors.verticalCenter: parent.verticalCenter
                         implicitWidth: runText.implicitWidth + 14
                         radius: 9
-                        color: circuit.running ? Qt.rgba(0.65, 0.55, 0.95, 0.22) : Qt.rgba(0.6, 0.6, 0.6, 0.18)
-                        border.color: circuit.running ? Qt.rgba(0.8, 0.7, 1, 0.45) : Qt.rgba(0.6, 0.6, 0.6, 0.3)
+                        color: circuit.running ? Commons.Util.alpha(Commons.Util.mix(Commons.Color.accent, Commons.Color.foreground, 0.12), 0.22) : Qt.rgba(Commons.Color.muted.r, Commons.Color.muted.g, Commons.Color.muted.b, 0.18)
+                        border.color: circuit.running ? Commons.Util.alpha(Commons.Util.mix(Commons.Color.accent, Commons.Color.foreground, 0.2), 0.45) : Qt.rgba(Commons.Color.muted.r, Commons.Color.muted.g, Commons.Color.muted.b, 0.3)
                         border.width: 1
 
                         Text {
                             id: runText
                             anchors.centerIn: parent
                             text: circuit.running ? "● editing wiring" : "◦ idle"
-                            color: "white"
+                            color: Commons.Color.popups.text
                             font.pixelSize: 13
                             font.bold: true
                         }
@@ -523,7 +524,7 @@ Item {
                         anchors.verticalCenter: parent.verticalCenter
                         elide: Text.ElideRight
                         text: "real synapses · edit a weight, watch the worm react"
-                        color: Qt.rgba(0.9, 0.85, 0.94, 1)
+                        color: Qt.rgba(Commons.Color.popups.text.r, Commons.Color.popups.text.g, Commons.Color.popups.text.b, 1)
                         font.pixelSize: 13
                     }
 
@@ -531,7 +532,7 @@ Item {
                         id: mindBtn
                         text: "🧠 mind"
                         anchors.verticalCenter: parent.verticalCenter
-                        color: Qt.rgba(0.7, 1, 0.95, 1)
+                        color: Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 1)
                         font.pixelSize: 12
                         MouseArea {
                             anchors.fill: parent
@@ -543,7 +544,7 @@ Item {
                         id: closeBtn
                         text: "✕"
                         anchors.verticalCenter: parent.verticalCenter
-                        color: Qt.rgba(0.9, 0.85, 0.94, 1)
+                        color: Qt.rgba(Commons.Color.popups.text.r, Commons.Color.popups.text.g, Commons.Color.popups.text.b, 1)
                         font.pixelSize: 17
                         MouseArea {
                             anchors.fill: parent
@@ -567,7 +568,7 @@ Item {
 
                             Text {
                                 text: "synapse editor"
-                                color: Qt.rgba(0.9, 0.85, 0.94, 1)
+                                color: Qt.rgba(Commons.Color.popups.text.r, Commons.Color.popups.text.g, Commons.Color.popups.text.b, 1)
                                 font.pixelSize: 13
                                 font.bold: true
                                 anchors.verticalCenter: parent.verticalCenter
@@ -577,11 +578,11 @@ Item {
                                 width: 76
                                 height: 22
                                 radius: 9
-                                color: Qt.rgba(0.7, 0.6, 0.95, 0.22)
+                                color: Commons.Util.alpha(Commons.Util.mix(Commons.Color.accent, Commons.Color.foreground, 0.15), 0.22)
                                 Text {
                                     anchors.centerIn: parent
                                     text: circuit.expanded ? "⋮ all cells" : "focus pool"
-                                    color: "white"
+                                    color: Commons.Color.popups.text
                                     font.pixelSize: 10
                                     font.bold: true
                                 }
@@ -595,7 +596,7 @@ Item {
 
                             Text {
                                 text: circuit.viewKeys.length + " / " + editorModel.count + " synapses"
-                                color: Qt.rgba(0.7, 0.7, 0.75, 1)
+                                color: Qt.rgba(Commons.Color.muted.r, Commons.Color.muted.g, Commons.Color.muted.b, 1)
                                 font.pixelSize: 10
                                 anchors.verticalCenter: parent.verticalCenter
                             }
@@ -622,8 +623,8 @@ Item {
                                     implicitHeight: 24
                                     implicitWidth: presetTxt.implicitWidth + 12
                                     radius: 8
-                                    color: Qt.rgba(0.55, 0.45, 0.9, 0.2)
-                                    border.color: Qt.rgba(0.8, 0.7, 1, 0.4)
+                                    color: Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 0.2)
+                                    border.color: Commons.Util.alpha(Commons.Util.mix(Commons.Color.accent, Commons.Color.foreground, 0.2), 0.4)
                                     border.width: 1
                                     // Dim presets whose patches don't touch the
                                     // current filter: shows at a glance which
@@ -635,7 +636,7 @@ Item {
                                         id: presetTxt
                                         anchors.centerIn: parent
                                         text: modelData.label
-                                        color: "white"
+                                        color: Commons.Color.popups.text
                                         font.pixelSize: 11
                                         font.bold: true
                                     }
@@ -656,14 +657,14 @@ Item {
                                 width: parent.width - 70
                                 elide: Text.ElideRight
                                 text: circuit.patchSummary
-                                color: Qt.rgba(0.75, 0.8, 0.85, 1)
+                                color: Qt.rgba(Commons.Color.popups.text.r, Commons.Color.popups.text.g, Commons.Color.popups.text.b, 1)
                                 font.pixelSize: 10
                                 anchors.verticalCenter: parent.verticalCenter
                             }
 
                             Text {
                                 text: "✳ clear"
-                                color: Qt.rgba(0.9, 0.6, 0.6, 1)
+                                color: Qt.rgba(Commons.Color.urgent.r, Commons.Color.urgent.g, Commons.Color.urgent.b, 1)
                                 font.pixelSize: 11
                                 anchors.verticalCenter: parent.verticalCenter
                                 MouseArea {
@@ -678,8 +679,8 @@ Item {
                             width: parent.width
                             height: 350
                             radius: 10
-                            color: Qt.rgba(1, 1, 1, 0.04)
-                            border.color: Qt.rgba(0.9, 0.75, 1, 0.15)
+                            color: Qt.rgba(Commons.Color.foreground.r, Commons.Color.foreground.g, Commons.Color.foreground.b, 0.04)
+                            border.color: Commons.Util.alpha(Commons.Util.mix(Commons.Color.accent, Commons.Color.foreground, 0.3), 0.15)
                             border.width: 1
                             clip: true
 
@@ -710,7 +711,7 @@ Item {
                                     visible: editorList.count === 0
                                     anchors.centerIn: parent
                                     text: "no synapses to edit"
-                                    color: Qt.rgba(0.6, 0.7, 0.7, 1)
+                                    color: Qt.rgba(Commons.Color.muted.r, Commons.Color.muted.g, Commons.Color.muted.b, 1)
                                     font.pixelSize: 11
                                 }
                             }
@@ -723,7 +724,7 @@ Item {
 
                             Text {
                                 text: "create a (new) connection"
-                                color: Qt.rgba(0.7, 0.7, 0.75, 1)
+                                color: Qt.rgba(Commons.Color.muted.r, Commons.Color.muted.g, Commons.Color.muted.b, 1)
                                 font.pixelSize: 11
                                 font.bold: true
                             }
@@ -763,7 +764,7 @@ CircuitField {
 
                                 Text {
                                     text: "weight " + circuit.newWeight
-                                    color: Qt.rgba(0.8, 0.75, 0.9, 1)
+                                    color: Qt.rgba(Commons.Color.popups.text.r, Commons.Color.popups.text.g, Commons.Color.popups.text.b, 1)
                                     font.pixelSize: 10
                                     anchors.verticalCenter: parent.verticalCenter
                                 }
@@ -772,11 +773,11 @@ CircuitField {
                                     width: 54
                                     height: 24
                                     radius: 6
-                                    color: Qt.rgba(0.65, 0.55, 0.95, 0.25)
+                                    color: Commons.Util.alpha(Commons.Util.mix(Commons.Color.accent, Commons.Color.foreground, 0.12), 0.25)
                                     Text {
                                         anchors.centerIn: parent
                                         text: "add"
-                                        color: "white"
+                                        color: Commons.Color.popups.text
                                         font.pixelSize: 11
                                         font.bold: true
                                     }
@@ -791,7 +792,7 @@ CircuitField {
                                 width: parent.width
                                 wrapMode: Text.Wrap
                                 text: circuit.applyFeedback
-                                color: Qt.rgba(0.85, 0.8, 0.95, 1)
+                                color: Qt.rgba(Commons.Color.popups.text.r, Commons.Color.popups.text.g, Commons.Color.popups.text.b, 1)
                                 font.pixelSize: 10
                             }
                         }
@@ -800,7 +801,7 @@ CircuitField {
                             width: parent.width
                             wrapMode: Text.Wrap
                             text: circuit.honestyNote
-                            color: Qt.rgba(0.55, 0.55, 0.6, 1)
+                            color: Qt.rgba(Commons.Color.muted.r, Commons.Color.muted.g, Commons.Color.muted.b, 1)
                             font.pixelSize: 10
                         }
                     }
@@ -812,7 +813,7 @@ CircuitField {
 
                         Text {
                             text: "observation (live)"
-                            color: Qt.rgba(0.9, 0.85, 0.94, 1)
+                            color: Qt.rgba(Commons.Color.popups.text.r, Commons.Color.popups.text.g, Commons.Color.popups.text.b, 1)
                             font.pixelSize: 13
                             font.bold: true
                         }
@@ -824,14 +825,14 @@ CircuitField {
                             Column {
                                 width: (parent.width - 8) / 2
                                 spacing: 2
-                                Text { text: "motor L"; color: Qt.rgba(0.6, 0.7, 0.7, 1); font.pixelSize: 10 }
-                                Text { text: circuit.motorLText; color: "white"; font.pixelSize: 17; font.bold: true }
+                                Text { text: "motor L"; color: Qt.rgba(Commons.Color.muted.r, Commons.Color.muted.g, Commons.Color.muted.b, 1); font.pixelSize: 10 }
+                                Text { text: circuit.motorLText; color: Commons.Color.popups.text; font.pixelSize: 17; font.bold: true }
                             }
                             Column {
                                 width: (parent.width - 8) / 2
                                 spacing: 2
-                                Text { text: "motor R"; color: Qt.rgba(0.6, 0.7, 0.7, 1); font.pixelSize: 10 }
-                                Text { text: circuit.motorRText; color: "white"; font.pixelSize: 17; font.bold: true }
+                                Text { text: "motor R"; color: Qt.rgba(Commons.Color.muted.r, Commons.Color.muted.g, Commons.Color.muted.b, 1); font.pixelSize: 10 }
+                                Text { text: circuit.motorRText; color: Commons.Color.popups.text; font.pixelSize: 17; font.bold: true }
                             }
                         }
 
@@ -839,13 +840,13 @@ CircuitField {
                             width: parent.width
                             wrapMode: Text.Wrap
                             text: circuit.liveContext
-                            color: Qt.rgba(0.9, 0.85, 0.94, 1)
+                            color: Qt.rgba(Commons.Color.popups.text.r, Commons.Color.popups.text.g, Commons.Color.popups.text.b, 1)
                             font.pixelSize: 11
                         }
 
                         Text {
                             text: "fires in the last " + circuit.motorSamples + " cycles (command/inter)"
-                            color: Qt.rgba(0.6, 0.6, 0.65, 1)
+                            color: Qt.rgba(Commons.Color.muted.r, Commons.Color.muted.g, Commons.Color.muted.b, 1)
                             font.pixelSize: 10
                         }
 
@@ -856,7 +857,7 @@ CircuitField {
                             width: parent.width
                             wrapMode: Text.Wrap
                             text: "baseline = the wiring with NO patches. What you change moves the real connectome; the harness judges the rest."
-                            color: Qt.rgba(0.55, 0.55, 0.6, 1)
+                            color: Qt.rgba(Commons.Color.muted.r, Commons.Color.muted.g, Commons.Color.muted.b, 1)
                             font.pixelSize: 10
                         }
 
@@ -864,12 +865,12 @@ CircuitField {
                             width: parent.width
                             height: 24
                             radius: 8
-                            color: Qt.rgba(1, 1, 1, 0.06)
+                            color: Qt.rgba(Commons.Color.foreground.r, Commons.Color.foreground.g, Commons.Color.foreground.b, 0.06)
                             Text {
                                 anchors.centerIn: parent
                                 text: "motor avg " + (circuit.motorSamples ? (circuit.motorTotal / circuit.motorSamples).toFixed(2) : "0")
                                     + " · peak " + circuit.motorPeak.toFixed(2)
-                                color: Qt.rgba(0.9, 0.85, 0.94, 1)
+                                color: Qt.rgba(Commons.Color.popups.text.r, Commons.Color.popups.text.g, Commons.Color.popups.text.b, 1)
                                 font.pixelSize: 11
                             }
                         }
@@ -882,7 +883,7 @@ CircuitField {
 
                         Text {
                             text: "experiment journal"
-                            color: Qt.rgba(0.9, 0.85, 0.94, 1)
+                            color: Qt.rgba(Commons.Color.popups.text.r, Commons.Color.popups.text.g, Commons.Color.popups.text.b, 1)
                             font.pixelSize: 13
                             font.bold: true
                         }
@@ -896,11 +897,11 @@ CircuitField {
                                 width: (parent.width - 6) * 0.45
                                 height: 28
                                 radius: 8
-                                color: circuit.running ? Qt.rgba(0.9, 0.45, 0.35, 0.3) : Qt.rgba(0.55, 0.45, 0.9, 0.25)
+                                color: circuit.running ? Qt.rgba(Commons.Color.urgent.r, Commons.Color.urgent.g, Commons.Color.urgent.b, 0.3) : Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 0.25)
                                 Text {
                                     anchors.centerIn: parent
                                     text: circuit.running ? "■ end & restore" : "● start session"
-                                    color: "white"
+                                    color: Commons.Color.popups.text
                                     font.pixelSize: 11
                                     font.bold: true
                                 }
@@ -914,13 +915,13 @@ CircuitField {
                                 width: (parent.width - 6) * 0.55
                                 height: 28
                                 radius: 8
-                                color: Qt.rgba(0.35, 0.85, 0.6, 0.28)
-                                border.color: Qt.rgba(0.5, 1, 0.75, 0.45)
+                                color: Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 0.28)
+                                border.color: Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 0.45)
                                 border.width: 1
                                 Text {
                                     anchors.centerIn: parent
                                     text: "⚡ apply to pet"
-                                    color: "white"
+                                    color: Commons.Color.popups.text
                                     font.pixelSize: 11
                                     font.bold: true
                                 }
@@ -936,27 +937,27 @@ CircuitField {
                             width: parent.width
                             wrapMode: Text.Wrap
                             text: "apply to pet = the only write to pet.json; the patch set then survives sessions, reloads and restarts. Anything else is restored on close."
-                            color: Qt.rgba(0.55, 0.55, 0.6, 1)
+                            color: Qt.rgba(Commons.Color.muted.r, Commons.Color.muted.g, Commons.Color.muted.b, 1)
                             font.pixelSize: 10
                         }
 
                         Text {
                             text: "hypothesis / question"
-                            color: Qt.rgba(0.6, 0.6, 0.65, 1)
+                            color: Qt.rgba(Commons.Color.muted.r, Commons.Color.muted.g, Commons.Color.muted.b, 1)
                             font.pixelSize: 10
                         }
                         Rectangle {
                             width: parent.width
                             height: 44
                             radius: 6
-                            color: Qt.rgba(1, 1, 1, 0.05)
-                            border.color: Qt.rgba(0.9, 0.75, 1, 0.15)
+                            color: Qt.rgba(Commons.Color.foreground.r, Commons.Color.foreground.g, Commons.Color.foreground.b, 0.05)
+                            border.color: Commons.Util.alpha(Commons.Util.mix(Commons.Color.accent, Commons.Color.foreground, 0.3), 0.15)
                             border.width: 1
                             TextEdit {
                                 id: hypEdit
                                 anchors.fill: parent
                                 anchors.margins: 6
-                                color: "white"
+                                color: Commons.Color.popups.text
                                 font.pixelSize: 11
                                 wrapMode: TextEdit.Wrap
                                 selectByMouse: true
@@ -968,21 +969,21 @@ CircuitField {
 
                         Text {
                             text: "observation"
-                            color: Qt.rgba(0.6, 0.6, 0.65, 1)
+                            color: Qt.rgba(Commons.Color.muted.r, Commons.Color.muted.g, Commons.Color.muted.b, 1)
                             font.pixelSize: 10
                         }
                         Rectangle {
                             width: parent.width
                             height: 44
                             radius: 6
-                            color: Qt.rgba(1, 1, 1, 0.05)
-                            border.color: Qt.rgba(0.9, 0.75, 1, 0.15)
+                            color: Qt.rgba(Commons.Color.foreground.r, Commons.Color.foreground.g, Commons.Color.foreground.b, 0.05)
+                            border.color: Commons.Util.alpha(Commons.Util.mix(Commons.Color.accent, Commons.Color.foreground, 0.3), 0.15)
                             border.width: 1
                             TextEdit {
                                 id: obsEdit
                                 anchors.fill: parent
                                 anchors.margins: 6
-                                color: "white"
+                                color: Commons.Color.popups.text
                                 font.pixelSize: 11
                                 wrapMode: TextEdit.Wrap
                                 selectByMouse: true
@@ -996,11 +997,11 @@ CircuitField {
                             width: parent.width
                             height: 26
                             radius: 6
-                            color: Qt.rgba(0.55, 0.45, 0.9, 0.25)
+                            color: Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 0.25)
                             Text {
                                 anchors.centerIn: parent
                                 text: "💾 save experiment"
-                                color: "white"
+                                color: Commons.Color.popups.text
                                 font.pixelSize: 11
                                 font.bold: true
                             }
@@ -1012,7 +1013,7 @@ CircuitField {
 
                         Text {
                             text: journal.entries.length + " recorded · ▲▼ move · ↺ re-apply · 🗑 delete"
-                            color: Qt.rgba(0.6, 0.6, 0.65, 1)
+                            color: Qt.rgba(Commons.Color.muted.r, Commons.Color.muted.g, Commons.Color.muted.b, 1)
                             font.pixelSize: 10
                         }
 
@@ -1028,8 +1029,8 @@ CircuitField {
                                 width: ListView.view.width
                                 height: 62
                                 radius: 8
-                                color: Qt.rgba(1, 1, 1, 0.05)
-                                border.color: Qt.rgba(0.9, 0.75, 1, 0.15)
+                                color: Qt.rgba(Commons.Color.foreground.r, Commons.Color.foreground.g, Commons.Color.foreground.b, 0.05)
+                                border.color: Commons.Util.alpha(Commons.Util.mix(Commons.Color.accent, Commons.Color.foreground, 0.3), 0.15)
                                 border.width: 1
 
                                 Column {
@@ -1044,7 +1045,7 @@ CircuitField {
                                         width: parent.width
                                         elide: Text.ElideRight
                                         text: "#" + modelData.id + " · " + circuit.journalTitle(modelData)
-                                        color: "white"
+                                        color: Commons.Color.popups.text
                                         font.pixelSize: 11
                                         font.bold: true
                                     }
@@ -1052,7 +1053,7 @@ CircuitField {
                                         width: parent.width
                                         elide: Text.ElideRight
                                         text: circuit.journalSummary(modelData)
-                                        color: Qt.rgba(0.8, 0.78, 0.85, 1)
+                                        color: Qt.rgba(Commons.Color.popups.text.r, Commons.Color.popups.text.g, Commons.Color.popups.text.b, 1)
                                         font.pixelSize: 10
                                     }
                                     Text {
@@ -1061,7 +1062,7 @@ CircuitField {
                                         text: circuit.relativeStamp(modelData.date)
                                             + (modelData.results && modelData.results.stateContext
                                                 ? " · state: " + modelData.results.stateContext : "")
-                                        color: Qt.rgba(0.6, 0.6, 0.65, 1)
+                                        color: Qt.rgba(Commons.Color.muted.r, Commons.Color.muted.g, Commons.Color.muted.b, 1)
                                         font.pixelSize: 10
                                     }
                                 }
@@ -1076,8 +1077,8 @@ CircuitField {
 
                                     Rectangle {
                                         width: 34; height: 20; radius: 4
-                                        color: Qt.rgba(0.45, 1, 0.9, 0.14)
-                                        Text { anchors.centerIn: parent; text: "▲"; color: "white"; font.pixelSize: 10 }
+                                        color: Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 0.14)
+                                        Text { anchors.centerIn: parent; text: "▲"; color: Commons.Color.popups.text; font.pixelSize: 10 }
                                         MouseArea {
                                             anchors.fill: parent
                                             onClicked: if (circuit.journal && typeof circuit.journal.moveBy === "function")
@@ -1086,8 +1087,8 @@ CircuitField {
                                     }
                                     Rectangle {
                                         width: 34; height: 20; radius: 4
-                                        color: Qt.rgba(0.45, 1, 0.9, 0.14)
-                                        Text { anchors.centerIn: parent; text: "▼"; color: "white"; font.pixelSize: 10 }
+                                        color: Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 0.14)
+                                        Text { anchors.centerIn: parent; text: "▼"; color: Commons.Color.popups.text; font.pixelSize: 10 }
                                         MouseArea {
                                             anchors.fill: parent
                                             onClicked: if (circuit.journal && typeof circuit.journal.moveBy === "function")
@@ -1106,14 +1107,14 @@ CircuitField {
 
                                     Rectangle {
                                         width: 34; height: 20; radius: 4
-                                        color: Qt.rgba(0.55, 0.45, 0.9, 0.25)
-                                        Text { anchors.centerIn: parent; text: "↺"; color: "white"; font.pixelSize: 11 }
+                                        color: Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 0.25)
+                                        Text { anchors.centerIn: parent; text: "↺"; color: Commons.Color.popups.text; font.pixelSize: 11 }
                                         MouseArea { anchors.fill: parent; onClicked: circuit.applyConfig(modelData.config) }
                                     }
                                     Rectangle {
                                         width: 34; height: 20; radius: 4
-                                        color: Qt.rgba(0.9, 0.45, 0.35, 0.22)
-                                        Text { anchors.centerIn: parent; text: "🗑"; color: "white"; font.pixelSize: 11 }
+                                        color: Qt.rgba(Commons.Color.urgent.r, Commons.Color.urgent.g, Commons.Color.urgent.b, 0.22)
+                                        Text { anchors.centerIn: parent; text: "🗑"; color: Commons.Color.popups.text; font.pixelSize: 11 }
                                         MouseArea {
                                             anchors.fill: parent
                                             onClicked: {

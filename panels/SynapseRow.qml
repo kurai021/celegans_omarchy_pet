@@ -1,4 +1,5 @@
 import QtQuick
+import qs.Commons as Commons
 
 // One editable synapse in the Circuit Lab: "FROM → TO" with its real base
 // weight and a slider that overrides it (absolute weight -maxWeight..maxWeight,
@@ -23,8 +24,8 @@ Item {
     Rectangle {
         anchors.fill: parent
         radius: 8
-        color: row.live ? Qt.rgba(0.35, 0.9, 0.7, 0.12) : Qt.rgba(1, 1, 1, 0.05)
-        border.color: row.live ? Qt.rgba(0.45, 1, 0.85, 0.4) : Qt.rgba(0.45, 1, 0.9, 0.12)
+        color: row.live ? Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 0.12) : Qt.rgba(Commons.Color.foreground.r, Commons.Color.foreground.g, Commons.Color.foreground.b, 0.05)
+        border.color: row.live ? Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 0.4) : Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 0.12)
         border.width: 1
 
         Column {
@@ -38,7 +39,7 @@ Item {
 
                 Text {
                     text: row.from + " → " + row.to
-                    color: "white"
+                    color: Commons.Color.popups.text
                     font.pixelSize: 10
                     font.bold: true
                     elide: Text.ElideRight
@@ -47,15 +48,15 @@ Item {
 
                 Text {
                     text: "base " + row.base
-                    color: Qt.rgba(0.55, 0.65, 0.65, 1)
+                    color: Qt.rgba(Commons.Color.muted.r, Commons.Color.muted.g, Commons.Color.muted.b, 1)
                     font.pixelSize: 9
                     anchors.verticalCenter: parent.verticalCenter
                 }
 
                 Text {
                     text: row.weight === row.base ? "= " + row.base : "→ " + row.weight
-                    color: row.weight === row.base ? Qt.rgba(0.6, 0.7, 0.7, 1)
-                        : (row.weight > row.base ? "#6fdd8c" : "#e08a6a")
+                    color: row.weight === row.base ? Qt.rgba(Commons.Color.muted.r, Commons.Color.muted.g, Commons.Color.muted.b, 1)
+                        : (row.weight > row.base ? Commons.Color.accent : Commons.Color.urgent)
                     font.pixelSize: 9
                     font.bold: row.weight !== row.base
                     anchors.verticalCenter: parent.verticalCenter
@@ -65,7 +66,7 @@ Item {
 
                 Text {
                     text: "✕"
-                    color: Qt.rgba(0.9, 0.6, 0.6, 1)
+                    color: Qt.rgba(Commons.Color.urgent.r, Commons.Color.urgent.g, Commons.Color.urgent.b, 1)
                     font.pixelSize: 10
                     anchors.verticalCenter: parent.verticalCenter
                     MouseArea {
@@ -93,14 +94,14 @@ Item {
 
                 Text {
                     text: "0"
-                    color: Qt.rgba(0.75, 0.8, 0.8, 1)
+                    color: Qt.rgba(Commons.Color.muted.r, Commons.Color.muted.g, Commons.Color.muted.b, 1)
                     font.pixelSize: 8
                     anchors.verticalCenter: parent.verticalCenter
                 }
 
                 Text {
                     text: "∓"
-                    color: Qt.rgba(0.7, 1, 0.95, 1)
+                    color: Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 1)
                     font.pixelSize: 10
                     font.bold: true
                     anchors.verticalCenter: parent.verticalCenter

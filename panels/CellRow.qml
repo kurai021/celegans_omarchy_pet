@@ -1,4 +1,5 @@
 import QtQuick
+import qs.Commons as Commons
 import "ConnectomeGraph.js" as GraphData
 
 // Small per-cell charge/fire readout reused for the Lab channels. Shows one
@@ -21,7 +22,7 @@ Item {
             text: cr.title
             width: 76
             elide: Text.ElideRight
-            color: Qt.rgba(0.82, 0.9, 0.88, 1)
+            color: Qt.rgba(Commons.Color.popups.text.r, Commons.Color.popups.text.g, Commons.Color.popups.text.b, 1)
             font.pixelSize: 10
             anchors.verticalCenter: parent.verticalCenter
         }
@@ -35,16 +36,18 @@ Item {
                 radius: 3
                 anchors.verticalCenter: parent.verticalCenter
                 color: {
+                    // Charge heat ramp from theme tokens: muted (idle) to
+                    // urgent (charged), growing more opaque with charge.
                     var ch = (cr.src && ci !== -1) ? (cr.src.charges[ci] || 0) : 0
-                    return Qt.rgba(0.25 + 0.55 * ch, 1 - 0.25 * ch, 0.9 - 0.45 * ch, 0.3 + 0.7 * ch)
+                    return Commons.Util.alpha(Commons.Util.mix(Commons.Color.muted, Commons.Color.urgent, ch), 0.3 + 0.7 * ch)
                 }
                 border.width: (cr.src && ci !== -1 && cr.src.fired && cr.src.fired[ci]) ? 1.5 : 0
-                border.color: "white"
+                border.color: Commons.Color.popups.text
                 Text {
                     visible: !!(cr.src && ci !== -1 && cr.src.fired && cr.src.fired[ci])
                     anchors.centerIn: parent
                     text: "!"
-                    color: "white"
+                    color: Commons.Color.popups.text
                     font.pixelSize: 9
                     font.bold: true
                 }
@@ -53,7 +56,7 @@ Item {
 
         Text {
             text: cr.count + " fires"
-            color: Qt.rgba(0.55, 0.65, 0.65, 1)
+            color: Qt.rgba(Commons.Color.muted.r, Commons.Color.muted.g, Commons.Color.muted.b, 1)
             font.pixelSize: 9
             anchors.verticalCenter: parent.verticalCenter
         }

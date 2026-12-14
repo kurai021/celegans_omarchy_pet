@@ -1,4 +1,5 @@
 import QtQuick
+import qs.Commons as Commons
 
 // 0..1 weight slider for the Circuit Lab synapses. Same look as LabSlider but
 // the signal carries the new fraction so a Repeater/model row can update its
@@ -15,7 +16,7 @@ Item {
     Rectangle {
         anchors.fill: parent
         radius: height / 2
-        color: Qt.rgba(1, 1, 1, 0.12)
+        color: Qt.rgba(Commons.Color.foreground.r, Commons.Color.foreground.g, Commons.Color.foreground.b, 0.12)
     }
 
     Rectangle {
@@ -28,7 +29,7 @@ Item {
         property real frac: sliderMouse.pressed ? sliderMouse.frac : ws.value
         width: (parent.width - 4) * Math.max(0, Math.min(1, frac))
         radius: (height - 4) / 2
-        color: Qt.rgba(0.35, 1, 0.9, 0.55)
+        color: Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 0.55)
     }
 
     MouseArea {

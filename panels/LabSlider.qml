@@ -1,4 +1,5 @@
 import QtQuick
+import qs.Commons as Commons
 
 // Tiny reusable Lab control: a 0..1 slider on a track. Kept dependency-free
 // (no QtQuick.Controls) to match the rest of the plugin's plain QtQuick style.
@@ -16,7 +17,7 @@ Item {
     Rectangle {
         anchors.fill: parent
         radius: height / 2
-        color: Qt.rgba(1, 1, 1, 0.12)
+        color: Qt.rgba(Commons.Color.foreground.r, Commons.Color.foreground.g, Commons.Color.foreground.b, 0.12)
     }
 
     Rectangle {
@@ -29,7 +30,7 @@ Item {
         property real frac: mouse.pressed ? mouse.frac : slider.value
         width: (parent.width - 4) * Math.max(0, Math.min(1, frac))
         radius: (height - 4) / 2
-        color: Qt.rgba(0.35, 1, 0.9, 0.55)
+        color: Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 0.55)
     }
 
     MouseArea {
@@ -51,7 +52,7 @@ Item {
         anchors.rightMargin: 4
         anchors.verticalCenter: parent.verticalCenter
         text: (slider.value * 100).toFixed(0)
-        color: "white"
+        color: Commons.Color.popups.text
         font.pixelSize: 10
     }
 }

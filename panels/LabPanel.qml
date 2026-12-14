@@ -1,4 +1,5 @@
 import QtQuick
+import qs.Commons as Commons
 import "ConnectomeGraph.js" as GraphData
 
 // Phase B Stimulus Lab: ask a question, apply a stimulus through the REAL
@@ -314,8 +315,8 @@ Item {
         id: bg
         anchors.fill: parent
         radius: 14
-        color: Qt.rgba(0.06, 0.08, 0.11, 0.97)
-        border.color: Qt.rgba(0.45, 1, 0.9, 0.25)
+        color: Qt.rgba(Commons.Color.popups.background.r, Commons.Color.popups.background.g, Commons.Color.popups.background.b, 0.97)
+        border.color: Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 0.25)
         border.width: 1
 
         Flickable {
@@ -338,7 +339,7 @@ Item {
                     Text {
                         id: titleTxt
                         text: "🧪 " + (pet ? pet.petName : "?") + " · stimulus lab"
-                        color: "white"
+                        color: Commons.Color.popups.text
                         font.pixelSize: 18
                         font.bold: true
                     }
@@ -349,15 +350,15 @@ Item {
                         anchors.verticalCenter: parent.verticalCenter
                         implicitWidth: runText.implicitWidth + 14
                         radius: 9
-                        color: lab.running ? Qt.rgba(0.35, 0.9, 0.55, 0.22) : Qt.rgba(0.6, 0.6, 0.6, 0.18)
-                        border.color: lab.running ? Qt.rgba(0.4, 1, 0.6, 0.4) : Qt.rgba(0.6, 0.6, 0.6, 0.3)
+                        color: lab.running ? Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 0.22) : Qt.rgba(Commons.Color.muted.r, Commons.Color.muted.g, Commons.Color.muted.b, 0.18)
+                        border.color: lab.running ? Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 0.4) : Qt.rgba(Commons.Color.muted.r, Commons.Color.muted.g, Commons.Color.muted.b, 0.3)
                         border.width: 1
 
                         Text {
                             id: runText
                             anchors.centerIn: parent
                             text: lab.running ? "● observing" : "◦ idle"
-                            color: "white"
+                            color: Commons.Color.popups.text
                             font.pixelSize: 13
                             font.bold: true
                         }
@@ -370,7 +371,7 @@ Item {
                         anchors.verticalCenter: parent.verticalCenter
                         elide: Text.ElideRight
                         text: "bottom-up: inject stimulus, watch the wiring respond"
-                        color: Qt.rgba(0.82, 0.9, 0.88, 1)
+                        color: Qt.rgba(Commons.Color.popups.text.r, Commons.Color.popups.text.g, Commons.Color.popups.text.b, 1)
                         font.pixelSize: 13
                     }
 
@@ -378,7 +379,7 @@ Item {
                         id: mindBtn
                         text: "🧠 mind"
                         anchors.verticalCenter: parent.verticalCenter
-                        color: Qt.rgba(0.7, 1, 0.95, 1)
+                        color: Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 1)
                         font.pixelSize: 12
                         MouseArea {
                             anchors.fill: parent
@@ -390,7 +391,7 @@ Item {
                         id: closeBtn
                         text: "✕"
                         anchors.verticalCenter: parent.verticalCenter
-                        color: Qt.rgba(0.82, 0.9, 0.88, 1)
+                        color: Qt.rgba(Commons.Color.popups.text.r, Commons.Color.popups.text.g, Commons.Color.popups.text.b, 1)
                         font.pixelSize: 17
                         MouseArea {
                             anchors.fill: parent
@@ -410,7 +411,7 @@ Item {
 
                         Text {
                             text: "stimuli"
-                            color: Qt.rgba(0.82, 0.9, 0.88, 1)
+                            color: Qt.rgba(Commons.Color.popups.text.r, Commons.Color.popups.text.g, Commons.Color.popups.text.b, 1)
                             font.pixelSize: 13
                             font.bold: true
                         }
@@ -420,8 +421,8 @@ Item {
                             width: parent.width
                             height: lab.thermoOpen ? 144 : 36
                             radius: 10
-                            color: Qt.rgba(1, 1, 1, 0.05)
-                            border.color: Qt.rgba(0.45, 1, 0.9, 0.18)
+                            color: Qt.rgba(Commons.Color.foreground.r, Commons.Color.foreground.g, Commons.Color.foreground.b, 0.05)
+                            border.color: Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 0.18)
                             border.width: 1
 
                             Column {
@@ -435,7 +436,7 @@ Item {
 
                                     Text {
                                         text: lab.thermoOpen ? "▾" : "▸"
-                                        color: Qt.rgba(0.6, 0.7, 0.7, 1)
+                                        color: Qt.rgba(Commons.Color.muted.r, Commons.Color.muted.g, Commons.Color.muted.b, 1)
                                         font.pixelSize: 11
                                         anchors.verticalCenter: parent.verticalCenter
                                         MouseArea {
@@ -446,7 +447,7 @@ Item {
 
                                     Text {
                                         text: "🔥 thermo AFD"
-                                        color: "white"
+                                        color: Commons.Color.popups.text
                                         font.pixelSize: 12
                                         font.bold: true
                                         anchors.verticalCenter: parent.verticalCenter
@@ -454,7 +455,7 @@ Item {
 
                                     Text {
                                         text: "synthetic"
-                                        color: Qt.rgba(0.9, 0.72, 0.3, 1)
+                                        color: Qt.rgba(Commons.Color.warning.r, Commons.Color.warning.g, Commons.Color.warning.b, 1)
                                         font.pixelSize: 10
                                         anchors.verticalCenter: parent.verticalCenter
                                     }
@@ -463,7 +464,7 @@ Item {
 
                                     Text {
                                         text: lab.thermoOn ? "on" : "off"
-                                        color: lab.thermoOn ? "#4dff88" : Qt.rgba(0.6, 0.7, 0.7, 1)
+                                        color: lab.thermoOn ? Commons.Color.accent : Qt.rgba(Commons.Color.muted.r, Commons.Color.muted.g, Commons.Color.muted.b, 1)
                                         font.pixelSize: 11
                                         font.bold: true
                                         anchors.verticalCenter: parent.verticalCenter
@@ -479,7 +480,7 @@ Item {
                                     width: parent.width
                                     wrapMode: Text.Wrap
                                     text: "AFDL/AFDR — real thermo cells; mapping synthetic (charge ∝ ΔT on probes)"
-                                    color: Qt.rgba(0.65, 0.78, 0.75, 1)
+                                    color: Qt.rgba(Commons.Color.muted.r, Commons.Color.muted.g, Commons.Color.muted.b, 1)
                                     font.pixelSize: 10
                                 }
 
@@ -502,11 +503,11 @@ Item {
                                         height: 20
                                         radius: 8
                                         color: world.labPlaceMode === "thermo"
-                                            ? Qt.rgba(0.9, 0.6, 0.3, 0.4) : Qt.rgba(1, 1, 1, 0.08)
+                                            ? Qt.rgba(Commons.Color.urgent.r, Commons.Color.urgent.g, Commons.Color.urgent.b, 0.4) : Qt.rgba(Commons.Color.foreground.r, Commons.Color.foreground.g, Commons.Color.foreground.b, 0.08)
                                         Text {
                                             anchors.centerIn: parent
                                             text: world.labPlaceMode === "thermo" ? "placing…" : "place source"
-                                            color: "white"
+                                            color: Commons.Color.popups.text
                                             font.pixelSize: 10
                                         }
                                         MouseArea {
@@ -520,12 +521,12 @@ Item {
                                     visible: lab.thermoOpen
                                     text: (world.thermoSources.length || 0) + " placing · "
                                         + (world.thermoSources.length === 1 ? "1" : world.thermoSources.length) + " in arena · clear"
-                                    color: Qt.rgba(0.6, 0.7, 0.7, 1)
+                                    color: Qt.rgba(Commons.Color.muted.r, Commons.Color.muted.g, Commons.Color.muted.b, 1)
                                     font.pixelSize: 10
                                     Text {
                                         text: "clear"
                                         anchors.right: parent.right
-                                        color: Qt.rgba(0.9, 0.6, 0.6, 1)
+                                        color: Qt.rgba(Commons.Color.urgent.r, Commons.Color.urgent.g, Commons.Color.urgent.b, 1)
                                         font.pixelSize: 10
                                         MouseArea { anchors.fill: parent; onClicked: { world.clearThermo(); world.refresh() } }
                                     }
@@ -538,8 +539,8 @@ Item {
                             width: parent.width
                             height: lab.chemBOpen ? 144 : 36
                             radius: 10
-                            color: Qt.rgba(1, 1, 1, 0.05)
-                            border.color: Qt.rgba(0.45, 1, 0.9, 0.18)
+                            color: Qt.rgba(Commons.Color.foreground.r, Commons.Color.foreground.g, Commons.Color.foreground.b, 0.05)
+                            border.color: Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 0.18)
                             border.width: 1
 
                             Column {
@@ -553,7 +554,7 @@ Item {
 
                                     Text {
                                         text: lab.chemBOpen ? "▾" : "▸"
-                                        color: Qt.rgba(0.6, 0.7, 0.7, 1)
+                                        color: Qt.rgba(Commons.Color.muted.r, Commons.Color.muted.g, Commons.Color.muted.b, 1)
                                         font.pixelSize: 11
                                         anchors.verticalCenter: parent.verticalCenter
                                         MouseArea {
@@ -564,7 +565,7 @@ Item {
 
                                     Text {
                                         text: "🧪 chem-B AWA"
-                                        color: "white"
+                                        color: Commons.Color.popups.text
                                         font.pixelSize: 12
                                         font.bold: true
                                         anchors.verticalCenter: parent.verticalCenter
@@ -572,7 +573,7 @@ Item {
 
                                     Text {
                                         text: "synthetic"
-                                        color: Qt.rgba(0.9, 0.72, 0.3, 1)
+                                        color: Qt.rgba(Commons.Color.warning.r, Commons.Color.warning.g, Commons.Color.warning.b, 1)
                                         font.pixelSize: 10
                                         anchors.verticalCenter: parent.verticalCenter
                                     }
@@ -581,7 +582,7 @@ Item {
 
                                     Text {
                                         text: lab.chemBOn ? "on" : "off"
-                                        color: lab.chemBOn ? "#4dff88" : Qt.rgba(0.6, 0.7, 0.7, 1)
+                                        color: lab.chemBOn ? Commons.Color.accent : Qt.rgba(Commons.Color.muted.r, Commons.Color.muted.g, Commons.Color.muted.b, 1)
                                         font.pixelSize: 11
                                         font.bold: true
                                         anchors.verticalCenter: parent.verticalCenter
@@ -597,7 +598,7 @@ Item {
                                     width: parent.width
                                     wrapMode: Text.Wrap
                                     text: "AWAL/AWAR — real chemosensory A; mapping synthetic (charge ∝ gradient)"
-                                    color: Qt.rgba(0.65, 0.78, 0.75, 1)
+                                    color: Qt.rgba(Commons.Color.muted.r, Commons.Color.muted.g, Commons.Color.muted.b, 1)
                                     font.pixelSize: 10
                                 }
 
@@ -620,11 +621,11 @@ Item {
                                         height: 20
                                         radius: 8
                                         color: world.labPlaceMode === "chemB"
-                                            ? Qt.rgba(0.35, 0.9, 0.7, 0.4) : Qt.rgba(1, 1, 1, 0.08)
+                                            ? Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 0.4) : Qt.rgba(Commons.Color.foreground.r, Commons.Color.foreground.g, Commons.Color.foreground.b, 0.08)
                                         Text {
                                             anchors.centerIn: parent
                                             text: world.labPlaceMode === "chemB" ? "placing…" : "place source"
-                                            color: "white"
+                                            color: Commons.Color.popups.text
                                             font.pixelSize: 10
                                         }
                                         MouseArea {
@@ -638,12 +639,12 @@ Item {
                                     visible: lab.chemBOpen
                                     text: (world.chemBSources.length || 0) + " placing · "
                                         + (world.chemBSources.length === 1 ? "1" : world.chemBSources.length) + " in arena · clear"
-                                    color: Qt.rgba(0.6, 0.7, 0.7, 1)
+                                    color: Qt.rgba(Commons.Color.muted.r, Commons.Color.muted.g, Commons.Color.muted.b, 1)
                                     font.pixelSize: 10
                                     Text {
                                         text: "clear"
                                         anchors.right: parent.right
-                                        color: Qt.rgba(0.9, 0.6, 0.6, 1)
+                                        color: Qt.rgba(Commons.Color.urgent.r, Commons.Color.urgent.g, Commons.Color.urgent.b, 1)
                                         font.pixelSize: 10
                                         MouseArea { anchors.fill: parent; onClicked: { world.clearChemB(); world.refresh() } }
                                     }
@@ -656,8 +657,8 @@ Item {
                             width: parent.width
                             height: lab.tailOpen ? 168 : 36
                             radius: 10
-                            color: Qt.rgba(1, 1, 1, 0.05)
-                            border.color: Qt.rgba(0.45, 1, 0.9, 0.18)
+                            color: Qt.rgba(Commons.Color.foreground.r, Commons.Color.foreground.g, Commons.Color.foreground.b, 0.05)
+                            border.color: Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 0.18)
                             border.width: 1
 
                             Column {
@@ -671,7 +672,7 @@ Item {
 
                                     Text {
                                         text: lab.tailOpen ? "▾" : "▸"
-                                        color: Qt.rgba(0.6, 0.7, 0.7, 1)
+                                        color: Qt.rgba(Commons.Color.muted.r, Commons.Color.muted.g, Commons.Color.muted.b, 1)
                                         font.pixelSize: 11
                                         anchors.verticalCenter: parent.verticalCenter
                                         MouseArea {
@@ -682,7 +683,7 @@ Item {
 
                                     Text {
                                         text: "🔔 tail-touch PLM"
-                                        color: "white"
+                                        color: Commons.Color.popups.text
                                         font.pixelSize: 12
                                         font.bold: true
                                         anchors.verticalCenter: parent.verticalCenter
@@ -690,7 +691,7 @@ Item {
 
                                     Text {
                                         text: "real reflex"
-                                        color: Qt.rgba(0.5, 0.85, 0.6, 1)
+                                        color: Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 1)
                                         font.pixelSize: 10
                                         anchors.verticalCenter: parent.verticalCenter
                                     }
@@ -699,7 +700,7 @@ Item {
 
                                     Text {
                                         text: "poke"
-                                        color: Qt.rgba(0.7, 1, 0.95, 1)
+                                        color: Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 1)
                                         font.pixelSize: 11
                                         font.bold: true
                                         anchors.verticalCenter: parent.verticalCenter
@@ -711,7 +712,7 @@ Item {
                                     width: parent.width
                                     wrapMode: Text.Wrap
                                     text: "PLML/PLMR — real tail mechanosensory; the reflex emerges from wiring (PLM→AVA/AS→body muscles)"
-                                    color: Qt.rgba(0.65, 0.78, 0.75, 1)
+                                    color: Qt.rgba(Commons.Color.muted.r, Commons.Color.muted.g, Commons.Color.muted.b, 1)
                                     font.pixelSize: 10
                                 }
 
@@ -722,27 +723,27 @@ Item {
 
                                     Text {
                                         text: "side:"
-                                        color: Qt.rgba(0.6, 0.7, 0.7, 1)
+                                        color: Qt.rgba(Commons.Color.muted.r, Commons.Color.muted.g, Commons.Color.muted.b, 1)
                                         font.pixelSize: 11
                                         anchors.verticalCenter: parent.verticalCenter
                                     }
 
                                     Rectangle {
                                         width: 56; height: 24; radius: 6
-                                        color: Qt.rgba(1, 1, 1, 0.08)
-                                        Text { anchors.centerIn: parent; text: "↰ left"; color: "white"; font.pixelSize: 11 }
+                                        color: Qt.rgba(Commons.Color.foreground.r, Commons.Color.foreground.g, Commons.Color.foreground.b, 0.08)
+                                        Text { anchors.centerIn: parent; text: "↰ left"; color: Commons.Color.popups.text; font.pixelSize: 11 }
                                         MouseArea { anchors.fill: parent; onClicked: lab.pokeTail("left") }
                                     }
                                     Rectangle {
                                         width: 56; height: 24; radius: 6
-                                        color: Qt.rgba(1, 1, 1, 0.08)
-                                        Text { anchors.centerIn: parent; text: "↱ right"; color: "white"; font.pixelSize: 11 }
+                                        color: Qt.rgba(Commons.Color.foreground.r, Commons.Color.foreground.g, Commons.Color.foreground.b, 0.08)
+                                        Text { anchors.centerIn: parent; text: "↱ right"; color: Commons.Color.popups.text; font.pixelSize: 11 }
                                         MouseArea { anchors.fill: parent; onClicked: lab.pokeTail("right") }
                                     }
                                     Rectangle {
                                         width: 56; height: 24; radius: 6
-                                        color: Qt.rgba(1, 1, 1, 0.08)
-                                        Text { anchors.centerIn: parent; text: "↕ both"; color: "white"; font.pixelSize: 11 }
+                                        color: Qt.rgba(Commons.Color.foreground.r, Commons.Color.foreground.g, Commons.Color.foreground.b, 0.08)
+                                        Text { anchors.centerIn: parent; text: "↕ both"; color: Commons.Color.popups.text; font.pixelSize: 11 }
                                         MouseArea { anchors.fill: parent; onClicked: lab.pokeTail("none") }
                                     }
                                 }
@@ -750,7 +751,7 @@ Item {
                                 Text {
                                     visible: lab.tailOpen
                                     text: "poke = one short charge burst (~0.4 s) on PLML/PLMR"
-                                    color: Qt.rgba(0.6, 0.7, 0.7, 1)
+                                    color: Qt.rgba(Commons.Color.muted.r, Commons.Color.muted.g, Commons.Color.muted.b, 1)
                                     font.pixelSize: 10
                                 }
                             }
@@ -765,11 +766,11 @@ Rectangle {
                             width: parent.width
                             height: 26
                             radius: 8
-                            color: lab.running ? Qt.rgba(0.9, 0.45, 0.35, 0.35) : Qt.rgba(0.35, 0.9, 0.55, 0.25)
+                            color: lab.running ? Qt.rgba(Commons.Color.urgent.r, Commons.Color.urgent.g, Commons.Color.urgent.b, 0.35) : Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 0.25)
                                 Text {
                                     anchors.centerIn: parent
                                     text: lab.running ? "■ end & restore" : "● restart"
-                                    color: "white"
+                                    color: Commons.Color.popups.text
                                     font.pixelSize: 11
                                     font.bold: true
                                 }
@@ -783,11 +784,11 @@ Rectangle {
                                 width: (parent.width - 6) / 2
                                 height: 26
                                 radius: 8
-                                color: Qt.rgba(1, 1, 1, 0.08)
+                                color: Qt.rgba(Commons.Color.foreground.r, Commons.Color.foreground.g, Commons.Color.foreground.b, 0.08)
                                 Text {
                                     anchors.centerIn: parent
                                     text: "✳ clear sources"
-                                    color: Qt.rgba(0.82, 0.9, 0.88, 1)
+                                    color: Qt.rgba(Commons.Color.popups.text.r, Commons.Color.popups.text.g, Commons.Color.popups.text.b, 1)
                                     font.pixelSize: 11
                                     font.bold: true
                                 }
@@ -803,24 +804,24 @@ Rectangle {
                             width: parent.width
                             height: 26
                             radius: 8
-                            color: lab.boost ? Qt.rgba(0.85, 0.65, 0.2, 0.35)
-                                  : Qt.rgba(1, 1, 1, 0.08)
-                            border.color: lab.boost ? Qt.rgba(0.9, 0.7, 0.3, 0.5)
-                                  : Qt.rgba(1, 1, 1, 0.08)
+                            color: lab.boost ? Qt.rgba(Commons.Color.warning.r, Commons.Color.warning.g, Commons.Color.warning.b, 0.35)
+                                  : Qt.rgba(Commons.Color.foreground.r, Commons.Color.foreground.g, Commons.Color.foreground.b, 0.08)
+                            border.color: lab.boost ? Qt.rgba(Commons.Color.warning.r, Commons.Color.warning.g, Commons.Color.warning.b, 0.5)
+                                  : Qt.rgba(Commons.Color.foreground.r, Commons.Color.foreground.g, Commons.Color.foreground.b, 0.08)
                             border.width: 1
                             Row {
                                 anchors.centerIn: parent
                                 spacing: 6
                                 Text {
                                     text: "⚡ ×3 amplify"
-                                    color: "white"
+                                    color: Commons.Color.popups.text
                                     font.pixelSize: 11
                                     font.bold: true
                                 }
                                 Text {
                                     text: lab.boost ? "on" : "off"
-                                    color: lab.boost ? "#ffbf5e"
-                                          : Qt.rgba(0.6, 0.7, 0.7, 1)
+                                    color: lab.boost ? Commons.Color.warning
+                                          : Qt.rgba(Commons.Color.muted.r, Commons.Color.muted.g, Commons.Color.muted.b, 1)
                                     font.pixelSize: 10
                                 }
                             }
@@ -834,7 +835,7 @@ Rectangle {
                             width: parent.width
                             wrapMode: Text.Wrap
                             text: "when nothing happens at max slider, ⚡ ×3 is where the harness measured a real taxis response"
-                            color: Qt.rgba(0.55, 0.62, 0.6, 1)
+                            color: Qt.rgba(Commons.Color.muted.r, Commons.Color.muted.g, Commons.Color.muted.b, 1)
                             font.pixelSize: 10
                         }
 
@@ -842,7 +843,7 @@ Rectangle {
                             width: parent.width
                             wrapMode: Text.Wrap
                             text: lab.honestyNote
-                            color: Qt.rgba(0.5, 0.62, 0.6, 1)
+                            color: Qt.rgba(Commons.Color.muted.r, Commons.Color.muted.g, Commons.Color.muted.b, 1)
                             font.pixelSize: 10
                         }
                     }
@@ -854,7 +855,7 @@ Rectangle {
 
                         Text {
                             text: "observation (live)"
-                            color: Qt.rgba(0.82, 0.9, 0.88, 1)
+                            color: Qt.rgba(Commons.Color.popups.text.r, Commons.Color.popups.text.g, Commons.Color.popups.text.b, 1)
                             font.pixelSize: 13
                             font.bold: true
                         }
@@ -866,14 +867,14 @@ Rectangle {
                             Column {
                                 width: (parent.width - 8) / 2
                                 spacing: 2
-                                Text { text: "motor L"; color: Qt.rgba(0.6, 0.7, 0.7, 1); font.pixelSize: 10 }
-                                Text { text: lab.motorLText; color: "white"; font.pixelSize: 17; font.bold: true }
+                                Text { text: "motor L"; color: Qt.rgba(Commons.Color.muted.r, Commons.Color.muted.g, Commons.Color.muted.b, 1); font.pixelSize: 10 }
+                                Text { text: lab.motorLText; color: Commons.Color.popups.text; font.pixelSize: 17; font.bold: true }
                             }
                             Column {
                                 width: (parent.width - 8) / 2
                                 spacing: 2
-                                Text { text: "motor R"; color: Qt.rgba(0.6, 0.7, 0.7, 1); font.pixelSize: 10 }
-                                Text { text: lab.motorRText; color: "white"; font.pixelSize: 17; font.bold: true }
+                                Text { text: "motor R"; color: Qt.rgba(Commons.Color.muted.r, Commons.Color.muted.g, Commons.Color.muted.b, 1); font.pixelSize: 10 }
+                                Text { text: lab.motorRText; color: Commons.Color.popups.text; font.pixelSize: 17; font.bold: true }
                             }
                         }
 
@@ -881,13 +882,13 @@ Rectangle {
                             width: parent.width
                             wrapMode: Text.Wrap
                             text: lab.liveContext
-                            color: Qt.rgba(0.82, 0.9, 0.88, 1)
+                            color: Qt.rgba(Commons.Color.popups.text.r, Commons.Color.popups.text.g, Commons.Color.popups.text.b, 1)
                             font.pixelSize: 11
                         }
 
                         Text {
                             text: "fires in the last " + lab.motorSamples + " cycles (real cells)"
-                            color: Qt.rgba(0.5, 0.62, 0.6, 1)
+                            color: Qt.rgba(Commons.Color.muted.r, Commons.Color.muted.g, Commons.Color.muted.b, 1)
                             font.pixelSize: 10
                         }
 
@@ -903,12 +904,12 @@ Rectangle {
                             spacing: 2
                             Text {
                                 text: "🔥 probe " + lab.thProbe.toFixed(2) + " → charge " + lab.thCharge.toFixed(1)
-                                color: Qt.rgba(0.82, 0.9, 0.88, 1)
+                                color: Qt.rgba(Commons.Color.popups.text.r, Commons.Color.popups.text.g, Commons.Color.popups.text.b, 1)
                                 font.pixelSize: 10
                             }
                             Text {
                                 text: "🧪 probe " + lab.cbProbe.toFixed(2) + " → charge " + lab.cbCharge.toFixed(1)
-                                color: Qt.rgba(0.82, 0.9, 0.88, 1)
+                                color: Qt.rgba(Commons.Color.popups.text.r, Commons.Color.popups.text.g, Commons.Color.popups.text.b, 1)
                                 font.pixelSize: 10
                             }
                             Text {
@@ -921,7 +922,7 @@ Rectangle {
                                     ? "place sources + arm the channel to see a response."
                                     : ""
                                 visible: text !== ""
-                                color: Qt.rgba(0.6, 0.72, 0.7, 1)
+                                color: Qt.rgba(Commons.Color.muted.r, Commons.Color.muted.g, Commons.Color.muted.b, 1)
                                 font.pixelSize: 10
                             }
                         }
@@ -930,12 +931,12 @@ Rectangle {
                             width: parent.width
                             height: 24
                             radius: 8
-                            color: Qt.rgba(1, 1, 1, 0.06)
+                            color: Qt.rgba(Commons.Color.foreground.r, Commons.Color.foreground.g, Commons.Color.foreground.b, 0.06)
                             Text {
                                 anchors.centerIn: parent
                                 text: "motor avg " + (lab.motorSamples ? (lab.motorTotal / lab.motorSamples).toFixed(2) : "0")
                                     + " · peak " + lab.motorPeak.toFixed(2)
-                                color: Qt.rgba(0.82, 0.9, 0.88, 1)
+                                color: Qt.rgba(Commons.Color.popups.text.r, Commons.Color.popups.text.g, Commons.Color.popups.text.b, 1)
                                 font.pixelSize: 11
                             }
                         }
@@ -948,28 +949,28 @@ Rectangle {
 
                         Text {
                             text: "experiment journal"
-                            color: Qt.rgba(0.82, 0.9, 0.88, 1)
+                            color: Qt.rgba(Commons.Color.popups.text.r, Commons.Color.popups.text.g, Commons.Color.popups.text.b, 1)
                             font.pixelSize: 13
                             font.bold: true
                         }
 
                         Text {
                             text: "hypothesis / question"
-                            color: Qt.rgba(0.5, 0.62, 0.6, 1)
+                            color: Qt.rgba(Commons.Color.muted.r, Commons.Color.muted.g, Commons.Color.muted.b, 1)
                             font.pixelSize: 10
                         }
                         Rectangle {
                             width: parent.width
                             height: 44
                             radius: 6
-                            color: Qt.rgba(1, 1, 1, 0.05)
-                            border.color: Qt.rgba(0.45, 1, 0.9, 0.15)
+                            color: Qt.rgba(Commons.Color.foreground.r, Commons.Color.foreground.g, Commons.Color.foreground.b, 0.05)
+                            border.color: Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 0.15)
                             border.width: 1
                             TextEdit {
                                 id: hypEdit
                                 anchors.fill: parent
                                 anchors.margins: 6
-                                color: "white"
+                                color: Commons.Color.popups.text
                                 font.pixelSize: 11
                                 wrapMode: TextEdit.Wrap
                                 selectByMouse: true
@@ -981,21 +982,21 @@ Rectangle {
 
                         Text {
                             text: "observation"
-                            color: Qt.rgba(0.5, 0.62, 0.6, 1)
+                            color: Qt.rgba(Commons.Color.muted.r, Commons.Color.muted.g, Commons.Color.muted.b, 1)
                             font.pixelSize: 10
                         }
                         Rectangle {
                             width: parent.width
                             height: 44
                             radius: 6
-                            color: Qt.rgba(1, 1, 1, 0.05)
-                            border.color: Qt.rgba(0.45, 1, 0.9, 0.15)
+                            color: Qt.rgba(Commons.Color.foreground.r, Commons.Color.foreground.g, Commons.Color.foreground.b, 0.05)
+                            border.color: Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 0.15)
                             border.width: 1
                             TextEdit {
                                 id: obsEdit
                                 anchors.fill: parent
                                 anchors.margins: 6
-                                color: "white"
+                                color: Commons.Color.popups.text
                                 font.pixelSize: 11
                                 wrapMode: TextEdit.Wrap
                                 selectByMouse: true
@@ -1009,11 +1010,11 @@ Rectangle {
                             width: parent.width
                             height: 26
                             radius: 6
-                            color: Qt.rgba(0.35, 0.9, 0.55, 0.25)
+                            color: Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 0.25)
                             Text {
                                 anchors.centerIn: parent
                                 text: "💾 save experiment"
-                                color: "white"
+                                color: Commons.Color.popups.text
                                 font.pixelSize: 11
                                 font.bold: true
                             }
@@ -1025,7 +1026,7 @@ Rectangle {
 
                         Text {
                             text: journal.entries.length + " recorded · ▲▼ move · ↺ re-apply · 🗑 delete"
-                            color: Qt.rgba(0.5, 0.62, 0.6, 1)
+                            color: Qt.rgba(Commons.Color.muted.r, Commons.Color.muted.g, Commons.Color.muted.b, 1)
                             font.pixelSize: 10
                         }
 
@@ -1041,8 +1042,8 @@ Rectangle {
                                 width: ListView.view.width
                                 height: 62
                                 radius: 8
-                                color: Qt.rgba(1, 1, 1, 0.05)
-                                border.color: Qt.rgba(0.45, 1, 0.9, 0.15)
+                                color: Qt.rgba(Commons.Color.foreground.r, Commons.Color.foreground.g, Commons.Color.foreground.b, 0.05)
+                                border.color: Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 0.15)
                                 border.width: 1
 
                                 Column {
@@ -1057,7 +1058,7 @@ Rectangle {
                                         width: parent.width
                                         elide: Text.ElideRight
                                         text: "#" + modelData.id + " · " + lab.journalTitle(modelData)
-                                        color: "white"
+                                        color: Commons.Color.popups.text
                                         font.pixelSize: 11
                                         font.bold: true
                                     }
@@ -1065,7 +1066,7 @@ Rectangle {
                                         width: parent.width
                                         elide: Text.ElideRight
                                         text: lab.journalSummary(modelData)
-                                        color: Qt.rgba(0.65, 0.78, 0.75, 1)
+                                        color: Qt.rgba(Commons.Color.muted.r, Commons.Color.muted.g, Commons.Color.muted.b, 1)
                                         font.pixelSize: 10
                                     }
                                     Text {
@@ -1074,7 +1075,7 @@ Rectangle {
                                         text: lab.relativeStamp(modelData.date)
                                             + (modelData.results && modelData.results.stateContext
                                                 ? " · state: " + modelData.results.stateContext : "")
-                                        color: Qt.rgba(0.5, 0.62, 0.6, 1)
+                                        color: Qt.rgba(Commons.Color.muted.r, Commons.Color.muted.g, Commons.Color.muted.b, 1)
                                         font.pixelSize: 10
                                     }
                                 }
@@ -1089,8 +1090,8 @@ Rectangle {
 
                                     Rectangle {
                                         width: 34; height: 20; radius: 4
-                                        color: Qt.rgba(0.45, 1, 0.9, 0.14)
-                                        Text { anchors.centerIn: parent; text: "▲"; color: "white"; font.pixelSize: 10 }
+                                        color: Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 0.14)
+                                        Text { anchors.centerIn: parent; text: "▲"; color: Commons.Color.popups.text; font.pixelSize: 10 }
                                         MouseArea {
                                             anchors.fill: parent
                                             onClicked: if (lab.journal && typeof lab.journal.moveBy === "function")
@@ -1099,8 +1100,8 @@ Rectangle {
                                     }
                                     Rectangle {
                                         width: 34; height: 20; radius: 4
-                                        color: Qt.rgba(0.45, 1, 0.9, 0.14)
-                                        Text { anchors.centerIn: parent; text: "▼"; color: "white"; font.pixelSize: 10 }
+                                        color: Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 0.14)
+                                        Text { anchors.centerIn: parent; text: "▼"; color: Commons.Color.popups.text; font.pixelSize: 10 }
                                         MouseArea {
                                             anchors.fill: parent
                                             onClicked: if (lab.journal && typeof lab.journal.moveBy === "function")
@@ -1119,14 +1120,14 @@ Rectangle {
 
                                     Rectangle {
                                         width: 34; height: 20; radius: 4
-                                        color: Qt.rgba(0.45, 1, 0.9, 0.18)
-                                        Text { anchors.centerIn: parent; text: "↺"; color: "white"; font.pixelSize: 11 }
+                                        color: Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 0.18)
+                                        Text { anchors.centerIn: parent; text: "↺"; color: Commons.Color.popups.text; font.pixelSize: 11 }
                                         MouseArea { anchors.fill: parent; onClicked: lab.applyConfig(modelData.config) }
                                     }
                                     Rectangle {
                                         width: 34; height: 20; radius: 4
-                                        color: Qt.rgba(0.9, 0.45, 0.35, 0.22)
-                                        Text { anchors.centerIn: parent; text: "🗑"; color: "white"; font.pixelSize: 11 }
+                                        color: Qt.rgba(Commons.Color.urgent.r, Commons.Color.urgent.g, Commons.Color.urgent.b, 0.22)
+                                        Text { anchors.centerIn: parent; text: "🗑"; color: Commons.Color.popups.text; font.pixelSize: 11 }
                                         MouseArea {
                                             anchors.fill: parent
                                             onClicked: {

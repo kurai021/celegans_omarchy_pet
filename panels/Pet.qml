@@ -1,4 +1,5 @@
 import QtQuick
+import qs.Commons as Commons
 
 // Connector between the brain (BrainConnector) and its position within the
 // window. brainController, world and state are INJECTED from Panel.qml as
@@ -612,9 +613,9 @@ Item {
     Rectangle {
         id: bubble
         visible: petInstance.currentMessage !== ""
-        color: "white"
+        color: Commons.Color.popups.background
         radius: 8
-        border.color: "#ccc"
+        border.color: Commons.Color.popups.border
         border.width: 1
         rotation: -petInstance.rotation // Counter-rotate to stay upright
 
@@ -627,7 +628,7 @@ Item {
             id: bubbleText
             anchors.centerIn: parent
             text: petInstance.currentMessage
-            color: "black"
+            color: Commons.Color.popups.text
             font.pixelSize: 12
             font.bold: true
         }

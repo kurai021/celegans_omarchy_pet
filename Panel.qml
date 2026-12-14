@@ -1,4 +1,5 @@
 import QtQuick
+import qs.Commons as Commons
 import qs.Ui
 import "panels" as Panels
 
@@ -186,7 +187,7 @@ Panel {
             width: 300
             height: 150
             radius: 12
-            color: Qt.rgba(0.1, 0.12, 0.16, 0.95)
+            color: Qt.rgba(Commons.Color.popups.background.r, Commons.Color.popups.background.g, Commons.Color.popups.background.b, 0.95)
 
             Column {
               anchors.fill: parent
@@ -195,7 +196,7 @@ Panel {
 
               Text {
                 text: "🐛 Meet your pet"
-                color: "white"
+                color: Commons.Color.popups.text
                 font.pixelSize: 14
                 font.bold: true
               }
@@ -204,7 +205,7 @@ Panel {
                 width: parent.width
                 wrapMode: Text.Wrap
                 text: "It's a real tiny nervous system. What would you call it?"
-                color: Qt.rgba(0.82, 0.9, 0.88, 1)
+                color: Qt.rgba(Commons.Color.popups.text.r, Commons.Color.popups.text.g, Commons.Color.popups.text.b, 1)
                 font.pixelSize: 12
               }
 
@@ -212,7 +213,7 @@ Panel {
                 id: onboardField
                 width: parent.width
                 height: 22
-                color: "white"
+                color: Commons.Color.popups.text
                 font.pixelSize: 11
                 focus: root.needsOnboarding
                 selectByMouse: true
@@ -224,12 +225,12 @@ Panel {
                 width: 120
                 height: 24
                 radius: 6
-                color: "#4dff88"
+                color: Commons.Color.accent
 
                 Text {
                   anchors.centerIn: parent
                   text: "Continue"
-                  color: "#0a0f0d"
+                  color: Commons.Color.background
                   font.pixelSize: 12
                   font.bold: true
                 }
@@ -255,8 +256,8 @@ Panel {
           anchors.centerIn: parent
           anchors.verticalCenterOffset: -6
           radius: 12
-          color: Qt.rgba(0.08, 0.1, 0.14, 0.97)
-          border.color: Qt.rgba(0.45, 1, 0.9, 0.25)
+          color: Qt.rgba(Commons.Color.popups.background.r, Commons.Color.popups.background.g, Commons.Color.popups.background.b, 0.97)
+          border.color: Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 0.25)
           border.width: 1
 
           Column {
@@ -271,7 +272,7 @@ Panel {
               Text {
                 id: mindTitle
                 text: "🧠 " + petState.petName + "'s mind"
-                color: "white"
+                color: Commons.Color.popups.text
                 font.pixelSize: 15
                 font.bold: true
               }
@@ -289,15 +290,15 @@ Panel {
                 implicitHeight: 22
                 anchors.verticalCenter: parent.verticalCenter
                 radius: 9
-                color: Qt.rgba(0.62, 0.5, 0.95, 0.28)
-                border.color: Qt.rgba(0.85, 0.75, 1, 0.5)
+                color: Commons.Util.alpha(Commons.Util.mix(Commons.Color.accent, Commons.Color.foreground, 0.25), 0.28)
+                border.color: Commons.Util.alpha(Commons.Util.mix(Commons.Color.accent, Commons.Color.foreground, 0.25), 0.5)
                 border.width: 1
 
                 Text {
                   id: circuitBtnText
                   anchors.centerIn: parent
                   text: "🧬 circuit"
-                  color: "white"
+                  color: Commons.Color.popups.text
                   font.pixelSize: 11
                   font.bold: true
                 }
@@ -319,15 +320,15 @@ Panel {
                 implicitHeight: 22
                 anchors.verticalCenter: parent.verticalCenter
                 radius: 9
-                color: Qt.rgba(0.35, 0.85, 0.7, 0.25)
-                border.color: Qt.rgba(0.55, 1, 0.85, 0.45)
+                color: Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 0.25)
+                border.color: Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 0.45)
                 border.width: 1
 
                 Text {
                   id: labBtnText
                   anchors.centerIn: parent
                   text: "🧪 lab"
-                  color: "white"
+                  color: Commons.Color.popups.text
                   font.pixelSize: 11
                   font.bold: true
                 }
@@ -348,15 +349,15 @@ Panel {
                 implicitHeight: 22
                 anchors.verticalCenter: parent.verticalCenter
                 radius: 9
-                color: Qt.rgba(0.35, 0.72, 0.88, 0.25)
-                border.color: Qt.rgba(0.55, 0.9, 1, 0.45)
+                color: Commons.Util.alpha(Commons.Util.mix(Commons.Color.accent, Commons.Color.background, 0.2), 0.25)
+                border.color: Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 0.45)
                 border.width: 1
 
                 Text {
                   id: expertBtnText
                   anchors.centerIn: parent
                   text: "🔬 expert"
-                  color: "white"
+                  color: Commons.Color.popups.text
                   font.pixelSize: 11
                   font.bold: true
                 }
@@ -374,7 +375,7 @@ Panel {
               Text {
                 id: closeMindBtn
                 text: "✕"
-                color: Qt.rgba(0.82, 0.9, 0.88, 1)
+                color: Qt.rgba(Commons.Color.popups.text.r, Commons.Color.popups.text.g, Commons.Color.popups.text.b, 1)
                 font.pixelSize: 13
                 MouseArea {
                   anchors.fill: parent
@@ -387,7 +388,7 @@ Panel {
             // plus one sentence of interpretation.
             Text {
               text: pet.stateLabelText
-              color: "white"
+              color: Commons.Color.popups.text
               font.pixelSize: 16
               font.bold: true
             }
@@ -396,13 +397,13 @@ Panel {
               width: parent.width
               wrapMode: Text.Wrap
               text: pet.mindSummary()
-              color: Qt.rgba(0.82, 0.9, 0.88, 1)
+              color: Qt.rgba(Commons.Color.popups.text.r, Commons.Color.popups.text.g, Commons.Color.popups.text.b, 1)
               font.pixelSize: 12
             }
 
             Text {
               text: "Why:"
-              color: Qt.rgba(0.45, 1, 0.9, 1)
+              color: Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 1)
               font.pixelSize: 11
               font.bold: true
             }
@@ -417,13 +418,13 @@ Panel {
                   implicitHeight: 20
                   implicitWidth: driverText.width + 12
                   radius: 8
-                  color: Qt.rgba(1, 1, 1, 0.08)
+                  color: Qt.rgba(Commons.Color.foreground.r, Commons.Color.foreground.g, Commons.Color.foreground.b, 0.08)
 
                   Text {
                     id: driverText
                     anchors.centerIn: parent
                     text: modelData.icon + " " + modelData.text
-                    color: "white"
+                    color: Commons.Color.popups.text
                     font.pixelSize: 11
                   }
                 }
@@ -432,7 +433,7 @@ Panel {
 
             Text {
               text: "Recent:"
-              color: Qt.rgba(0.45, 1, 0.9, 1)
+              color: Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 1)
               font.pixelSize: 11
               font.bold: true
             }
@@ -452,14 +453,14 @@ Panel {
                   text: modelData.text
                   width: parent.width - 60
                   elide: Text.ElideRight
-                  color: "white"
+                  color: Commons.Color.popups.text
                   font.pixelSize: 11
                 }
 
                 Text {
                   text: root.relativeTime(modelData.time)
                   anchors.right: parent.right
-                  color: Qt.rgba(0.6, 0.7, 0.7, 1)
+                  color: Qt.rgba(Commons.Color.muted.r, Commons.Color.muted.g, Commons.Color.muted.b, 1)
                   font.pixelSize: 11
                 }
               }
@@ -467,7 +468,7 @@ Panel {
               Text {
                 visible: parent.count === 0
                 anchors.centerIn: parent
-                color: Qt.rgba(0.6, 0.7, 0.7, 1)
+                color: Qt.rgba(Commons.Color.muted.r, Commons.Color.muted.g, Commons.Color.muted.b, 1)
                 text: "Nothing yet — give the pet a moment."
                 font.pixelSize: 11
               }
@@ -542,7 +543,7 @@ Panel {
             anchors.left: parent.left
             anchors.right: parent.right
             height: 1
-            color: Qt.rgba(0.45, 1, 0.9, 0.25)
+            color: Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 0.25)
           }
 
           Column {
@@ -560,7 +561,7 @@ Panel {
                 height: 26
                 verticalAlignment: Text.AlignVCenter
                 text: petState.petName
-                color: Qt.rgba(0.7, 1, 0.95, 1)
+                color: Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 1)
                 font.pixelSize: 15
                 font.bold: true
               }
@@ -572,7 +573,7 @@ Panel {
                 height: 26
                 verticalAlignment: TextInput.AlignVCenter
                 text: petState.petName
-                color: Qt.rgba(0.7, 1, 0.95, 1)
+                color: Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 1)
                 font.pixelSize: 15
                 font.bold: true
                 selectByMouse: true
@@ -589,20 +590,20 @@ Panel {
                 radius: Math.min(14, implicitHeight / 2)
                 color: {
                   var l = pet.stateLabel
-                  if (l === "sleeping") return Qt.rgba(0.28, 0.4, 0.75, 0.55)
-                  if (l === "grumpy")  return Qt.rgba(0.75, 0.35, 0.3, 0.6)
-                  if (l === "hunting") return Qt.rgba(0.85, 0.65, 0.25, 0.6)
-                  if (l === "hungry")  return Qt.rgba(0.85, 0.55, 0.2, 0.6)
-                  if (l === "full")    return Qt.rgba(0.3, 0.75, 0.45, 0.55)
-                  if (l === "resting") return Qt.rgba(0.4, 0.55, 0.5, 0.5)
-                  return Qt.rgba(0.25, 0.6, 0.62, 0.55)
+                  if (l === "sleeping") return Commons.Util.alpha(Commons.Util.mix(Commons.Color.accent, Commons.Color.muted, 0.5), 0.55)
+                  if (l === "grumpy")  return Qt.rgba(Commons.Color.urgent.r, Commons.Color.urgent.g, Commons.Color.urgent.b, 0.6)
+                  if (l === "hunting") return Qt.rgba(Commons.Color.warning.r, Commons.Color.warning.g, Commons.Color.warning.b, 0.6)
+                  if (l === "hungry")  return Commons.Util.alpha(Commons.Util.mix(Commons.Color.urgent, Commons.Color.warning, 0.5), 0.6)
+                  if (l === "full")    return Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 0.55)
+                  if (l === "resting") return Qt.rgba(Commons.Color.muted.r, Commons.Color.muted.g, Commons.Color.muted.b, 0.5)
+                  return Commons.Util.alpha(Commons.Util.mix(Commons.Color.accent, Commons.Color.foreground, 0.3), 0.55)
                 }
 
                 Text {
                   id: chipText
                   anchors.centerIn: parent
                   text: pet.stateLabelText
-                  color: "white"
+                  color: Commons.Color.popups.text
                   font.pixelSize: 13
                   font.bold: true
                 }
@@ -616,7 +617,7 @@ Panel {
                 verticalAlignment: Text.AlignVCenter
                 visible: (petState.circuit || []).length > 0
                 text: "🧬 " + (petState.circuit || []).length + (petState.circuit.length === 1 ? " patch" : " patches")
-                color: Qt.rgba(0.85, 0.75, 1, 1)
+                color: Commons.Util.alpha(Commons.Util.mix(Commons.Color.accent, Commons.Color.foreground, 0.25), 1)
                 font.pixelSize: 12
                 font.bold: true
               }
@@ -636,15 +637,15 @@ Panel {
                 width: 170
                 height: 9
                 radius: 4.5
-                color: Qt.rgba(1, 1, 1, 0.12)
+                color: Qt.rgba(Commons.Color.foreground.r, Commons.Color.foreground.g, Commons.Color.foreground.b, 0.12)
 
                 Rectangle {
                   width: parent.width * Math.max(0, Math.min(1, petState.energy / 100))
                   height: parent.height
                   radius: 4.5
-                  color: petState.energy > 50 ? "#4dff88"
-                        : petState.energy > 20 ? "#ffbf5e"
-                        : "#ff4d5e"
+                  color: petState.energy > 50 ? Commons.Color.accent
+                        : petState.energy > 20 ? Commons.Color.warning
+                        : Commons.Color.urgent
                 }
               }
             }
@@ -663,8 +664,8 @@ Panel {
               width: 38
               height: 38
               radius: 10
-              color: Qt.rgba(1, 1, 1, 0.08)
-              border.color: Qt.rgba(0.45, 1, 0.9, 0.25)
+              color: Qt.rgba(Commons.Color.foreground.r, Commons.Color.foreground.g, Commons.Color.foreground.b, 0.08)
+              border.color: Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 0.25)
               border.width: 1
 
               Text {
@@ -675,8 +676,8 @@ Panel {
               MouseArea {
                 anchors.fill: parent
                 hoverEnabled: true
-                onEntered: parent.color = Qt.rgba(1, 1, 1, 0.16)
-                onExited: parent.color = Qt.rgba(1, 1, 1, 0.08)
+                onEntered: parent.color = Qt.rgba(Commons.Color.foreground.r, Commons.Color.foreground.g, Commons.Color.foreground.b, 0.16)
+                onExited: parent.color = Qt.rgba(Commons.Color.foreground.r, Commons.Color.foreground.g, Commons.Color.foreground.b, 0.08)
                 onClicked: {
                   root.renameActive = true
                   renameField.forceActiveFocus()
@@ -690,8 +691,8 @@ Panel {
               width: 38
               height: 38
               radius: 10
-              color: Qt.rgba(1, 1, 1, root.mindOpen ? 0.18 : 0.08)
-              border.color: Qt.rgba(0.45, 1, 0.9, 0.25)
+              color: Qt.rgba(Commons.Color.foreground.r, Commons.Color.foreground.g, Commons.Color.foreground.b, root.mindOpen ? 0.18 : 0.08)
+              border.color: Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 0.25)
               border.width: 1
 
               Text {
@@ -702,8 +703,8 @@ Panel {
               MouseArea {
                 anchors.fill: parent
                 hoverEnabled: true
-                onEntered: parent.color = Qt.rgba(1, 1, 1, 0.16)
-                onExited: parent.color = Qt.rgba(1, 1, 1, root.mindOpen ? 0.18 : 0.08)
+                onEntered: parent.color = Qt.rgba(Commons.Color.foreground.r, Commons.Color.foreground.g, Commons.Color.foreground.b, 0.16)
+                onExited: parent.color = Qt.rgba(Commons.Color.foreground.r, Commons.Color.foreground.g, Commons.Color.foreground.b, root.mindOpen ? 0.18 : 0.08)
                 onClicked: root.mindOpen = !root.mindOpen
               }
             }
